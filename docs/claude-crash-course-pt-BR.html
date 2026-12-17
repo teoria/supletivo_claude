@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso rápido de Claude para desenvolvedores e gestores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+* { margin: 0 }
+body { font: 32px/1.2 sans-serif }
+body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate }
+section[hidden], noscript { display: none !important }
+h1 { font-size: 96px; font-weight: 600 }
+h2 { font-size: 64px; font-weight: 600 }
+h3 { font-size: 44px; font-weight: 600 }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+x-shape, .x-icon { display: block }
+</style>
+<style>
+:root {
+  --ink: #1F1E1C;
+  --paper: #F7F4EE;
+  --paper2: #ECE6DA;
+  --card: #FCFAF5;
+  --soft: #4A4740;
+  --soft-d: #CFC8BB;
+  --accent: #B04E26;
+  --accent-l: #E8915F;
+  --line: #D6CDBE;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); }
+section.accent { background: var(--accent); }
+
+h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 112px; font-weight: 700; line-height: 1.02; margin: 0; color: var(--ink); }
+h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 600; line-height: 1.1; margin: 0 0 48px 0; color: var(--ink); }
+h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.15; margin: 0 0 16px 0; color: var(--ink); }
+p { font-size: 30px; line-height: 1.4; color: var(--soft); margin: 0; }
+
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin: 0 0 20px 0; }
+.lead { font-size: 40px; line-height: 1.3; color: var(--soft); }
+.small { font-size: 24px; line-height: 1.4; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+.dark h1, .dark h2, .dark h3 { color: var(--paper); }
+.dark p { color: var(--soft-d); }
+.dark .eyebrow { color: var(--accent-l); }
+.accent h1, .accent h2, .accent h3 { color: #FBF8F2; }
+.accent p { color: #FBF8F2; }
+.accent .eyebrow { color: #FBF8F2; }
+
+.row { display: flex; flex-direction: row; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.spacer { flex: 1; }
+
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; }
+.card p { font-size: 24px; line-height: 1.4; color: var(--soft); }
+.card .tag { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; color: var(--accent); margin: 0 0 8px 0; }
+.dark .card { background: #2A2926; border: 2px solid #3D3B37; }
+.dark .card p { color: var(--soft-d); }
+.dark .card h3 { color: var(--paper); }
+.dark .card .tag { color: var(--accent-l); }
+
+.bar { border-left: 6px solid var(--accent); padding: 4px 0 4px 28px; }
+.dark .bar { border-left: 6px solid var(--accent-l); }
+
+.chip { align-self: flex-start; background: var(--accent); color: #FBF8F2; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; padding: 8px 22px; border-radius: 999px; margin: 0 0 24px 0; }
+.dark .chip { background: var(--accent-l); color: var(--ink); }
+
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.55; background: var(--ink); color: #F2EDE4; padding: 28px 36px; border-radius: 12px; }
+.dark .code { background: #2A2926; color: #F2EDE4; }
+
+.tbl { width: 100%; font-family: 'Inter', Arial, sans-serif; font-size: 24px; color: var(--ink); }
+.tbl th { background: var(--ink); color: var(--paper); font-weight: 600; text-align: left; }
+.tbl td { text-align: left; }
+.tbl.tight th, .tbl.tight td { padding: 6px 16px; line-height: 1.2; }
+
+.bullets { margin: 0; padding-left: 40px; font-size: 30px; line-height: 1.45; color: var(--soft); }
+.bullets li { margin: 0 0 14px 0; }
+.dark .bullets { color: var(--soft-d); }
+.card .bullets { font-size: 24px; padding-left: 32px; }
+.card .bullets li { margin: 0 0 8px 0; }
+
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 112px; font-weight: 700; line-height: 1; color: var(--accent); margin: 0; }
+.dark .big { color: var(--accent-l); }
+
+.rise { animation: rise 520ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+</style>
+<style>
+/* Standalone viewer */
+html, body { background: #111; height: 100%; overflow: hidden }
+body > section { position: absolute !important; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--s, .5)); transform-origin: center; display: none }
+body > section.current { display: flex }
+section aside { display: none !important }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; background: #1b1a18ee; color: #eee; font: 16px/1.5 system-ui, sans-serif; padding: 16px 24px 28px; display: none; z-index: 10 }
+#notes.on { display: block }
+#notes h4 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #E8915F; margin-bottom: 6px }
+#notes p { margin: 0 0 8px }
+#hud { position: fixed; right: 12px; bottom: 8px; color: #fff8; font: 12px system-ui, sans-serif; z-index: 11; user-select: none }
+@media print {
+  @page { size: 1920px 1080px; margin: 0 }
+  html, body { background: none; height: auto; overflow: visible }
+  body > section { display: flex !important; position: relative !important; left: auto; top: auto; transform: none; break-after: page }
+  #notes, #hud { display: none !important }
+}
+</style>
+</head>
+<body>
+<section id="cover" class="dark" data-transition="fade" lang="pt-BR">
+<svg width="560" height="700" viewBox="0 0 560 700" style="position:absolute;left:1344px;top:340px;width:448px;height:560px"><rect x="150" y="20" width="400" height="270" rx="22" fill="#2A2926" stroke="#3D3B37" stroke-width="2"/><circle cx="180" cy="50" r="7" fill="#3D3B37"/><circle cx="204" cy="50" r="7" fill="#3D3B37"/><circle cx="228" cy="50" r="7" fill="#3D3B37"/><rect x="330" y="88" width="190" height="52" rx="26" fill="#E8915F"/><rect x="180" y="158" width="250" height="52" rx="26" fill="#3D3B37"/><rect x="380" y="228" width="140" height="40" rx="20" fill="#E8915F" fill-opacity="0.55"/><rect x="10" y="230" width="440" height="280" rx="22" fill="#141312" stroke="#3D3B37" stroke-width="2"/><circle cx="40" cy="260" r="7" fill="#3D3B37"/><circle cx="64" cy="260" r="7" fill="#3D3B37"/><circle cx="88" cy="260" r="7" fill="#3D3B37"/><path d="M44 306 L64 322 L44 338" fill="none" stroke="#E8915F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="84" y="312" width="230" height="16" rx="8" fill="#CFC8BB" fill-opacity="0.9"/><rect x="44" y="348" width="330" height="16" rx="8" fill="#CFC8BB" fill-opacity="0.45"/><rect x="44" y="384" width="260" height="16" rx="8" fill="#CFC8BB" fill-opacity="0.45"/><rect x="44" y="420" width="300" height="16" rx="8" fill="#CFC8BB" fill-opacity="0.45"/><rect x="84" y="456" width="150" height="16" rx="8" fill="#CFC8BB" fill-opacity="0.9"/><rect x="230" y="440" width="320" height="240" rx="22" fill="#B04E26"/><line x1="300" y1="520" x2="470" y2="500" stroke="#FBF8F2" stroke-opacity="0.6" stroke-width="4"/><line x1="300" y1="520" x2="390" y2="620" stroke="#FBF8F2" stroke-opacity="0.6" stroke-width="4"/><line x1="470" y1="500" x2="390" y2="620" stroke="#FBF8F2" stroke-opacity="0.6" stroke-width="4"/><line x1="470" y1="500" x2="490" y2="620" stroke="#FBF8F2" stroke-opacity="0.6" stroke-width="4"/><line x1="390" y1="620" x2="490" y2="620" stroke="#FBF8F2" stroke-opacity="0.6" stroke-width="4"/><circle cx="300" cy="520" r="16" fill="#FBF8F2"/><circle cx="470" cy="500" r="16" fill="#FBF8F2"/><circle cx="390" cy="620" r="16" fill="#FBF8F2"/><circle cx="490" cy="620" r="16" fill="#FBF8F2"/><path d="M20 160 C120 -10 420 -40 540 120" fill="none" stroke="#E8915F" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/><circle cx="20" cy="160" r="9" fill="#E8915F"/></svg>
+<p class="eyebrow">Curso intensivo · 2 horas · devs e gestores</p>
+<h1>Supletivo Claude</h1>
+<p class="lead" style="margin-top:40px;width:1020px">Produtos, modelos, boas práticas de Claude Code, skills, hooks, workflows, plugins, MCP e agentes, com casos de uso reais em desenvolvimento, DevOps, SecOps e gestão.</p>
+<div class="spacer"></div>
+<div class="row" style="gap:56px">
+<p class="small">Teoria 2026</p>
+</div>
+<aside>Boas-vindas a todos. Nas próximas duas horas, vamos do panorama geral (o que a Anthropic oferece, qual modelo usar) à prática (como tirar trabalho confiável do Claude Code, como estendê-lo e automatizá-lo com skills, hooks, workflows, MCP e plugins, e quando um agente faz sentido). A última parte são casos de uso por papel (desenvolvimento, DevOps, SecOps e gestão), e depois os hábitos de modelos antigos que você pode abandonar.
+
+Combinado para a sala: devs e gestores estão juntos aqui de propósito. Os devs vão ver para onde as ferramentas estão indo; os gestores vão ver o que é realista, quanto custa e como governar. Perguntem ao longo da apresentação; também temos um bloco de Q&A no final.
+
+Sobre atualização: nomes de modelos, preços e recursos mudam rápido. Tudo aqui foi conferido na documentação e nos anúncios da Anthropic em 16 de dezembro de 2026. O que não consegui confirmar direto com a Anthropic está marcado como “VERIFICAR” nestas notas. Revise o slide de modelos na semana em que for apresentar.</aside>
+</section>
+<section id="agenda" lang="pt-BR">
+<p class="eyebrow">Agenda · 120 minutos</p>
+<h2 style="margin-bottom:28px">O plano para as próximas duas horas</h2>
+<table class="tbl tight">
+<tr><th>Horário</th><th>Bloco</th><th>Min</th><th>Formato</th></tr>
+<tr><td>0:00</td><td>Boas-vindas, objetivos e como vamos trabalhar</td><td>5</td><td>Exposição</td></tr>
+<tr><td>0:05</td><td>O panorama do Claude: apps, Claude Code, plataforma</td><td>8</td><td>Exposição</td></tr>
+<tr><td>0:13</td><td>Modelos e como escolher</td><td>8</td><td>Exposição</td></tr>
+<tr><td>0:21</td><td>Novidades: Claude Duet, Science, Design e mais</td><td>7</td><td>Exposição</td></tr>
+<tr><td>0:28</td><td>Fundamentos e boas práticas do Claude Code</td><td>15</td><td>Exposição + demo ao vivo</td></tr>
+<tr><td>0:43</td><td>A pasta .claude: CLAUDE.md, settings, estrutura</td><td>8</td><td>Exposição</td></tr>
+<tr><td>0:51</td><td>Intervalo</td><td>5</td><td></td></tr>
+<tr><td>0:56</td><td>Skills, com exemplos</td><td>12</td><td>Exposição + prática</td></tr>
+<tr><td>1:08</td><td>Hooks, com exemplos</td><td>8</td><td>Exposição</td></tr>
+<tr><td>1:16</td><td>Workflows: manual e automático</td><td>10</td><td>Exposição</td></tr>
+<tr><td>1:26</td><td>MCP, plugins e agentes</td><td>10</td><td>Exposição</td></tr>
+<tr><td>1:36</td><td>Casos de uso: Dev, DevOps, SecOps, Gestão</td><td>8</td><td>Exposição</td></tr>
+<tr><td>1:44</td><td>Erros comuns: hábitos que os modelos novos dispensam</td><td>6</td><td>Exposição</td></tr>
+<tr><td>1:50</td><td>Governança, rollout de 30 dias, Q&amp;A</td><td>10</td><td>Exposição + discussão</td></tr>
+</table>
+<aside>Passe pela agenda em 30 segundos. A estrutura: os primeiros 28 minutos são o mapa (produtos, modelos e novidades), os 63 do meio são a mão na massa (Claude Code, a pasta .claude, skills, hooks, workflows, MCP e agentes) e os últimos 29 são sobre aplicar tudo isso: casos de uso, erros comuns, governança e Q&amp;A.
+
+Tempo total: 5 + 8 + 8 + 7 + 15 + 8 + 5 + 12 + 8 + 10 + 10 + 8 + 6 + 10 = 120 minutos.
+
+Se o tempo estourar, os cortes mais seguros são: o slide de Managed Agents (indique a documentação), a tabela de outras novidades (mantenha o Duet), o hook Stop no slide do segundo exemplo de hooks, a linha de pipeline no slide de workflows automáticos e um dos quatro slides de casos de uso (escolha o que menos interessa ao público). Nunca corte o intervalo nem o slide de governança; os gestores precisam dessa parte.
+
+Dois momentos práticos: a demo ao vivo do Claude Code por volta de 0:35 e o exercício “crie sua primeira skill” por volta de 1:03. Peça aos participantes que instalem o Claude Code antes da sessão (CLI, extensão para VS Code ou JetBrains, ou claude.ai/code no navegador).
+
+Os gestores podem passar rápido pelas seções de .claude, skills, hooks e workflows: o que importa para eles ali é que as regras e as automações do time ficam no git e são revisadas como código. A seção de erros comuns é para todo mundo.</aside>
+</section>
+<section id="outcomes" class="alt" lang="pt-BR">
+<p class="eyebrow">O que você leva daqui</p>
+<h2>Ao fim desta sessão, você vai conseguir…</h2>
+<div class="grid2">
+<div class="card rise" style="--i:0"><p class="tag">Todos</p><h3>Escolher a interface certa do Claude</h3><p>Saber qual produto serve para cada tarefa: o app do Claude, o Claude Code, o Claude no Slack ou no Excel, ou a API.</p></div>
+<div class="card rise" style="--i:1"><p class="tag">Todos</p><h3>Escolher modelo e nível de esforço</h3><p>Associar Fable, Opus, Sonnet ou Haiku a cada trabalho e saber o que pesa no custo.</p></div>
+<div class="card rise" style="--i:2"><p class="tag">Devs</p><h3>Tirar trabalho confiável do Claude Code</h3><p>Montar a pasta .claude, escrever skills e hooks, rodar workflows e dar ao Claude uma verificação para rodar.</p></div>
+<div class="card rise" style="--i:3"><p class="tag">Gestores</p><h3>Planejar um rollout seguro</h3><p>Conhecer as salvaguardas, as alavancas de custo e um plano de 30 dias para começar já na semana que vem.</p></div>
+</div>
+<aside>Enquadre a sessão em resultados, não em recursos. Peça para a sala levantar a mão: quem usa o Claude todo dia, quem já usou o Claude Code, quem já construiu algo com a API ou com MCP. Ajuste a profundidade na hora: uma sala de usuários diários de Claude Code pode passar mais rápido pelos fundamentos e dedicar mais tempo a hooks, plugins e agentes.
+
+Para gestores: os dois cards mais importantes são o de modelo e custo e o de rollout. Para devs: o card do Claude Code é o coração da sessão.
+
+Deixe claro que a sessão é prática: duas demos, um exercício mão na massa e um plano de rollout no final.</aside>
+</section>
+<section id="landscape" lang="pt-BR">
+<p class="eyebrow">Seção 1 · O panorama do Claude</p>
+<h2>Uma família de modelos, três formas de usar</h2>
+<div class="grid3">
+<div class="card rise" style="--i:0"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg></span><h3 style="margin-top:20px">Apps do Claude</h3><p>Para todos. Chat, Projects, Artifacts, Docs e Slides, pesquisa, tarefas do Cowork e o Claude dentro do Chrome, Excel, Microsoft 365 e Slack.</p></div>
+<div class="card rise" style="--i:1"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg></span><h3 style="margin-top:20px">Claude Code</h3><p>Para quem constrói. Um agente que lê seu repositório, roda comandos e edita arquivos. No terminal, IDE, desktop, navegador e CI.</p></div>
+<div class="card rise" style="--i:2"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><h3 style="margin-top:20px">Claude Platform</h3><p>Para produtos. A API, o Agent SDK e os Managed Agents, na Anthropic ou na AWS, Google Cloud e Microsoft Foundry.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="rise" style="--i:4;position:relative;width:1664px;height:196px;margin-top:0px;flex:none"><svg aria-label="Três produtos sobre a mesma base de modelos" width="1664" height="196" viewBox="0 0 1664 196" style="position:absolute;left:0;top:0;width:1664px;height:196px"><line x1="267" y1="0" x2="267" y2="64" stroke="#B04E26" stroke-width="4"/><circle cx="267" cy="64" r="9" fill="#B04E26"/><line x1="832" y1="0" x2="832" y2="64" stroke="#B04E26" stroke-width="4"/><circle cx="832" cy="64" r="9" fill="#B04E26"/><line x1="1397" y1="0" x2="1397" y2="64" stroke="#B04E26" stroke-width="4"/><circle cx="1397" cy="64" r="9" fill="#B04E26"/><rect x="0" y="76" width="1664" height="120" rx="18" fill="#1F1E1C"/></svg><p style="position:absolute;left:40px;top:98px;width:1000px;margin:0;font-size:32px;line-height:1.25;font-weight:600;color:#F7F4EE;text-align:left;white-space:nowrap">Os mesmos modelos: Fable, Opus, Sonnet, Haiku</p><p style="position:absolute;left:40px;top:146px;width:1000px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#CFC8BB;text-align:left;white-space:nowrap">Skills, MCP e plugins funcionam nos três</p></div>
+<aside>Este é o mapa da sessão inteira. Três famílias de produto:
+
+1. Apps do Claude (web, desktop, mobile): a interface do dia a dia para qualquer pessoa, técnica ou não.
+2. Claude Code: a ferramenta de programação agêntica. Funciona em loop: lê o código, roda comandos, edita arquivos, confere os resultados.
+3. Claude Platform: o que você usa para construir produtos. A Messages API, o Claude Agent SDK (o Claude Code como biblioteca) e os Claude Managed Agents (a Anthropic hospeda o loop do agente e uma sandbox).
+
+Mensagem-chave: os mesmos modelos movem os três, e os formatos de extensão são compartilhados. Uma skill escrita para o Claude Code funciona no app do Claude e nos Managed Agents. Um servidor MCP funciona em todos. Essa portabilidade é o que faz valer a pena investir em skills e MCP.
+
+Fontes: code.claude.com/docs/en/platforms; platform.claude.com/docs/en/managed-agents/overview.</aside>
+</section>
+<section id="apps" class="alt" lang="pt-BR">
+<p class="eyebrow">Apps do Claude</p>
+<h2>Onde a maioria das pessoas conhece o Claude</h2>
+<div class="grid3">
+<div class="card"><p class="tag">Trabalho em um só lugar</p><ul class="bullets"><li>Projects com arquivos e instruções compartilhados</li><li>Artifacts: páginas, apps, dashboards</li><li>Docs e Slides para editar e compartilhar</li><li>Pesquisa na web e em apps conectados</li></ul></div>
+<div class="card"><p class="tag">Trabalho que roda sozinho</p><ul class="bullets"><li>Tarefas mais longas do Cowork, agora dentro do chat</li><li>Tarefas agendadas que rodam na nuvem</li><li>Computer use no seu desktop</li><li>Memória entre conversas</li></ul></div>
+<div class="card"><p class="tag">O Claude nas suas ferramentas</p><ul class="bullets"><li>Claude no Chrome</li><li>Claude no Excel e no Microsoft 365</li><li>Claude no Slack: marque @Claude numa thread</li><li>Conectores: Drive, Gmail, Jira, GitHub…</li></ul></div>
+</div>
+<aside>Gaste uns 3 minutos aqui; a seção de panorama agora tem 8 minutos. Na seção 1, este é o slide que mais interessa aos gestores.
+
+Pontos a destacar:
+- Projects mantêm arquivos e instruções compartilhados no mesmo lugar, então o time recebe respostas consistentes.
+- Artifacts transformam uma resposta em algo utilizável: um dashboard, um pequeno app, uma apresentação (este deck é um).
+- Cowork: tarefas mais longas que o Claude executa sozinho. Segundo um relato de setembro de 2026, ele foi incorporado à experiência principal do chat (VERIFICAR: fonte secundária, primeanalytics.fr, 17 set. 2026).
+- Claude no Slack: nos planos Team e Enterprise, dá para marcar @Claude numa thread e ele trabalha com a thread como contexto.
+- Conectores são servidores MCP por baixo dos panos. Essa é a ponte para a seção de MCP mais adiante.
+
+Sugestão de demo de 60 segundos: abra um Project e peça ao Claude para transformar um CSV em um artifact de dashboard. Seja breve.
+
+Fontes: páginas de produto do claude.com; code.claude.com/docs/en/features-overview.</aside>
+</section>
+<section id="builders" lang="pt-BR">
+<p class="eyebrow">Claude Platform</p>
+<h2>Construindo com o Claude: quatro camadas</h2>
+<div class="grid4">
+<div class="card rise" style="--i:0"><p class="tag">1 · Messages API</p><p>Uma chamada entra, uma resposta sai. Ferramentas, saídas estruturadas, prompt caching, batches.</p></div>
+<div class="card rise" style="--i:1"><p class="tag">2 · Tool Runner</p><p>O SDK roda o loop das ferramentas que você define. A hospedagem é sua.</p></div>
+<div class="card rise" style="--i:2"><p class="tag">3 · Agent SDK</p><p>O Claude Code como biblioteca: ferramentas de arquivo, shell e web, hooks, subagentes. A hospedagem é sua.</p></div>
+<div class="card rise" style="--i:3"><p class="tag">4 · Managed Agents</p><p>A Anthropic roda o loop e uma sandbox por sessão. Beta.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="row">
+<p class="bar" style="flex:1">Disponível na Claude API, AWS (Bedrock e Claude Platform on AWS), Google Cloud e Microsoft Foundry.</p>
+<p class="bar" style="flex:1">Comece simples: uma única chamada, depois um workflow, e um agente só quando a tarefa exigir.</p>
+</div>
+<aside>Esta é a visão do desenvolvedor sobre a plataforma. Vá da esquerda para a direita, do menos para o mais “agêntico”.
+
+1. Messages API: tudo passa por POST /v1/messages. Ferramentas, saídas estruturadas e caching são recursos desse endpoint.
+2. Tool Runner: faz parte do SDK padrão da Anthropic. Roda o loop sobre as ferramentas que você define. Bom quando você hospeda o agente e não quer escrever o loop.
+3. Claude Agent SDK: um pacote separado. É o harness do Claude Code como biblioteca, com as ferramentas nativas Read, Write, Edit, Bash, Grep e de web, além de hooks e subagentes.
+4. Claude Managed Agents (beta desde abril de 2026): você define um Agent e um Environment e inicia Sessions. A Anthropic hospeda o loop e uma sandbox por sessão. Suporta skills, MCP, deploys agendados e trabalho multiagente. Hoje não é elegível para retenção zero de dados nem para HIPAA.
+
+Conselho das próprias orientações da Anthropic: comece pelo nível mais simples. Classificação, extração e resumos são chamadas únicas. Só construa um agente quando a tarefa for aberta, valiosa e viável, e quando os erros puderem ser detectados.
+
+Fontes: platform.claude.com/docs/en/managed-agents/overview; claude.com/blog/claude-managed-agents; referência da Claude API.</aside>
+</section>
+<section id="models" lang="pt-BR">
+<p class="eyebrow">Seção 2 · Modelos</p>
+<h2>A linha atual (dezembro de 2026)</h2>
+<table class="tbl">
+<tr><th>Modelo</th><th>Melhor para</th><th>Preço por 1M de tokens (entrada / saída)</th><th>Contexto</th></tr>
+<tr><td>Claude Fable 5.2</td><td>Raciocínio mais difícil e trabalho agêntico longo</td><td>$8 / $40</td><td>1M</td></tr>
+<tr><td>Claude Opus 5.5</td><td>Padrão para quase tudo, programação agêntica</td><td>$4 / $20</td><td>1M</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td>Trabalho do dia a dia, rápido e mais barato</td><td>$2 / $10</td><td>1M</td></tr>
+<tr><td>Claude Haiku 5.5</td><td>Alto volume, subagentes, classificação</td><td>$0.10 / $0.50</td><td>1M</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="small">O preço do Haiku 5.5 vale para prompts de até 100K tokens ($0.50 / $2.50 acima disso). O Claude Mythos 5.2 é o mesmo modelo que o Fable 5.2, disponível só para organizações verificadas.</p>
+<aside>Oito minutos para modelos: uns 4 aqui e 4 em como escolher. Confira este slide na semana da apresentação: nomes de modelos e preços mudam.
+
+- Claude Fable 5.2 (claude-fable-5-2), lançado em 9 de novembro de 2026. O modelo mais capaz da Anthropic com disponibilidade ampla. O thinking fica sempre ligado. Fast mode disponível a $16 / $80. A própria Anthropic recomenda começar pelo Opus 5.5 na maioria das tarefas e passar para o Fable quando precisar. O Mythos 5.2 é o mesmo modelo, para organizações verificadas de cibersegurança e ciências da vida. Fonte: anthropic.com/news/claude-fable-and-mythos-5-2.
+- Claude Opus 5.5 (claude-opus-5-5), 22 de setembro de 2026. Cerca de 40% mais barato que o Opus 5 e com saída mais de 30% mais rápida. Lidera em programação agêntica e computer use (Terminal-Bench 4.0 66.4%, OSWorld 2.1 81.8%, segundo a Anthropic). O esforço padrão é medium. Fast mode a $8 / $40, até 2.5x mais rápido. Fonte: anthropic.com/claude-opus-5-5.
+- Claude Sonnet 5.5 (28 de setembro de 2026) e Claude Haiku 5.5 (7 de outubro de 2026). Preços confirmados na referência da API da Anthropic; as datas de lançamento vêm de uma fonte secundária (powerdrill.ai). VERIFICAR as datas se for citá-las.
+
+O prompt caching reduz o custo de contexto repetido: leituras de cache no Opus 5.5 custam $0.20 por 1M de tokens, um vigésimo do preço de entrada.
+
+Também disponível na AWS, Google Cloud e Microsoft Foundry; os preços dos parceiros podem ser diferentes.</aside>
+</section>
+<section id="choose-model" class="alt" lang="pt-BR">
+<p class="eyebrow">Como escolher um modelo</p>
+<h2>Comece com o Opus 5.5 e depois ajuste o esforço</h2>
+<div class="row">
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">Regra prática</p><ul class="bullets"><li>Opus 5.5 para a maior parte de código e análise</li><li>Fable 5.2 quando o Opus não dá conta de tarefas difíceis e longas</li><li>Sonnet 5.5 quando velocidade e custo pesam mais</li><li>Haiku 5.5 para jobs em massa e subagentes</li></ul></div>
+</div>
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">O esforço é o principal ajuste</p><p>Cinco níveis: low, medium, high, xhigh, max. Mais esforço significa raciocínio mais profundo, mais tokens, mais tempo.</p></div>
+<div class="card"><p class="tag">Meça o custo por tarefa concluída</p><p>Uma chamada barata que precisa de três tentativas não é barata. Teste o modelo forte com menos esforço antes de montar uma cascata de modelos.</p></div>
+</div>
+</div>
+<aside>Este é o slide que economiza dinheiro. Duas mensagens:
+
+1. Use o Claude Opus 5.5 como padrão. É o ponto de partida recomendado e, na maior parte do trabalho, entrega o nível do modelo topo de linha anterior pela metade do preço.
+2. Agora o esforço é a principal alavanca de qualidade e custo, mais do que trocar de modelo. O Opus 5.5 usa esforço medium por padrão; o Claude Code usa um esforço maior para programar. Esforço low serve para tarefas simples e subagentes; high ou xhigh, para programação agêntica longa; max é para quando a correção importa mais que tempo ou custo.
+
+No Claude Code, defina o modelo e o esforço com /model e a configuração de esforço. Você também pode dar aos subagentes um modelo mais barato (Haiku ou Sonnet) para economizar na exploração.
+
+Visão do gestor: faça o orçamento por tarefa, não por token. Acompanhe o custo por PR mergeado ou por relatório concluído.
+
+Fontes: documentação da Claude API sobre esforço; anthropic.com/claude-opus-5-5; code.claude.com/docs/en/best-practices (“Change defaults”).</aside>
+</section>
+<section id="news-duet" lang="pt-BR">
+<p class="eyebrow">Seção 3 · Novidades</p>
+<h2>Claude Duet: um Claude proativo para o seu dia</h2>
+<div class="grid4">
+<div class="card rise" style="--i:0"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><h3 style="margin-top:20px">Resumo da manhã</h3><p>Um resumo diário do que precisa de você, montado a partir dos apps que você conectou.</p></div>
+<div class="card rise" style="--i:1"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 12 6 12 9 4 15 20 18 12 22 12"/></svg></span><h3 style="margin-top:20px">Check-ins</h3><p>A cada poucas horas ele avança o trabalho e retoma conversas que ficaram paradas.</p></div>
+<div class="card rise" style="--i:2"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg></span><h3 style="margin-top:20px">Canais e tarefas</h3><p>Um chat principal e um canal por assunto, todos com a mesma memória. A aba Tarefas acompanha o trabalho.</p></div>
+<div class="card rise" style="--i:3"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.3 9.2 4.4 4.4 0 0 0 7 18z"/></svg></span><h3 style="margin-top:20px">Computador próprio</h3><p>Ele trabalha num computador na nuvem, então continua depois que você fecha o app.</p></div>
+</div>
+<div class="rise" style="--i:4;position:relative;width:1664px;height:104px;margin-top:40px;flex:none"><svg aria-label="Um dia com o Claude Duet: resumo da manhã e depois check-ins" width="1664" height="104" viewBox="0 0 1664 104" style="position:absolute;left:0;top:0;width:1664px;height:104px"><line x1="60" y1="24" x2="1634" y2="24" stroke="#D6CDBE" stroke-width="4"/><path d="M1646 15 L1660 24 L1646 33 Z" fill="#D6CDBE"/><circle cx="60" cy="24" r="20" fill="#B04E26"/><circle cx="380" cy="24" r="14" fill="#F7F4EE" stroke="#B04E26" stroke-width="4"/><circle cx="680" cy="24" r="14" fill="#F7F4EE" stroke="#B04E26" stroke-width="4"/><circle cx="980" cy="24" r="14" fill="#F7F4EE" stroke="#B04E26" stroke-width="4"/></svg><p style="position:absolute;left:0px;top:60px;width:320px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:left;white-space:nowrap">Resumo da manhã</p><p style="position:absolute;left:220px;top:60px;width:320px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#4A4740;text-align:center;white-space:nowrap">Check-in</p><p style="position:absolute;left:520px;top:60px;width:320px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#4A4740;text-align:center;white-space:nowrap">Check-in</p><p style="position:absolute;left:820px;top:60px;width:320px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#4A4740;text-align:center;white-space:nowrap">Check-in</p><p style="position:absolute;left:1104px;top:60px;width:560px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#B04E26;text-align:right;white-space:nowrap">Continua depois que você fecha o app</p></div>
+<div class="spacer"></div>
+<p class="bar">Saiu do research preview em 10 de dezembro de 2026, nos planos Pro, Max, Ultra e Team, sem custo extra. iPhone, Android, Mac e web. Ele pergunta antes de enviar um e-mail ou pagar algo.</p>
+<aside>Uns 3 minutos. O Claude Duet é o produto mais novo do Claude e o mais fácil de visualizar para os gestores.
+
+O que é: um agente proativo. Em vez de esperar uma mensagem, ele manda um resumo de manhã, faz check-ins a cada poucas horas para avançar o trabalho e retoma conversas que ficaram paradas. Você fala com ele num chat principal e pode abrir canais para assuntos separados, que compartilham a mesma memória. A aba Tarefas mostra o trabalho em andamento, e a aba Make é onde ele cria coisas.
+
+Como funciona: ele roda num computador próprio na nuvem, então continua trabalhando depois que você fecha o app. A memória, as skills e os conectores que você já configurou no Claude estão lá desde a primeira mensagem, e ele pode usar mais de 6.000 conectores e plugins. Ele pergunta antes de ações importantes, como enviar um e-mail ou fazer um pagamento; dá para criar regras fixas para passos de menor risco.
+
+Disponibilidade: anunciado em 21 de outubro de 2026 como research preview; saiu do research preview, sem lista de espera, em 10 de dezembro de 2026. Planos Pro, Max, Ultra e Team, sem custo extra. No Team ele é ligado em 17 de dezembro de 2026, e os donos da conta podem ligar antes ou deixar desligado; o Enterprise pode pedir acesso a um beta privado. iPhone, Android, Mac e web (claude.ai/duet). Não está disponível no EEE, no Reino Unido nem na Suíça. Ele usa os limites do seu plano, e o trabalho em segundo plano conta para o limite semanal.
+
+VERIFICAR: algumas descrições dizem que ele também compartilha artifacts com o app do Claude. Não consegui confirmar isso nas páginas da Anthropic, então não está no slide.
+
+Ligação com o resto do curso: as skills e os conectores que você vai ver mais adiante também funcionam no Duet.
+
+Fontes: claude.com/blog/claude-duet; claude.com/changelog (Claude Duet out of research preview, 10 de dezembro de 2026); support.claude.com/en/articles/17631495-get-started-with-claude-duet.</aside>
+</section>
+<section id="news-science-design" class="alt" lang="pt-BR">
+<p class="eyebrow">Novidades · Science e Design</p>
+<h2>Claude Science e Claude Design agora ficam dentro do Claude</h2>
+<div class="grid2">
+<div class="card rise" style="--i:0"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><p class="tag" style="margin-top:20px">Claude Science · beta</p><h3>Pesquisa dentro do Claude</h3><p>Analisa dados, revisa literatura, busca em bases científicas e gera figuras reproduzíveis. O código roda na nuvem ou no seu próprio cluster via SSH.</p><p style="margin-top:20px">Entrou no Claude em 2 de dezembro. O app separado foi encerrado em 16 de dezembro, e os projetos só mudam se você os mover.</p></div>
+<div class="card rise" style="--i:1"><span class="x-icon" style="width:56px;height:56px;color:#B04E26"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 14.8 8.9 21 9.6 16.4 13.8 17.7 20 12 16.8 6.3 20 7.6 13.8 3 9.6 9.2 8.9"/></svg></span><p class="tag" style="margin-top:20px">Claude Design</p><h3>Designs, protótipos e apresentações</h3><p>Mockups, protótipos, slides e one-pagers. Exporta para PDF, PPTX, HTML e Canva, e entrega um pacote ao Claude Code para construir.</p><p style="margin-top:20px">Docs, Slides e Design saíram do beta em 8 de outubro. O Design virou um tipo de artifact no Claude em 1º de dezembro, em todos os planos.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="bar">Os dois agora ficam onde seus chats, projetos e conectores já estão.</p>
+<aside>Uns 2 minutos.
+
+Claude Science (beta): saiu de um app separado e passou a ficar dentro do Claude, na web e no desktop, em claude.ai/science, anunciado em 2 de dezembro de 2026. Ele analisa dados, conecta poder computacional remoto, busca em bases científicas, revisa literatura e gera figuras reproduzíveis. Por padrão o código roda na nuvem; dá para conectar um cluster HPC ou um servidor via remote control ou SSH. Tem um Reviewer sob demanda e revisão automática opcional. Team e Enterprise podem empacotar o pipeline de um laboratório como plugin. Planos: Pro, Max, Ultra, Team e Enterprise (algumas organizações Team e Enterprise ainda não têm). Ainda não está no Claude Code, e o preço não mudou. O app separado foi encerrado em 16 de dezembro de 2026 (8 de janeiro de 2027 no Enterprise). O trabalho não migra sozinho: cada pessoa move o seu em claude.ai/move-claude-science.
+
+Claude Design: a Anthropic Labs lançou em 17 de abril de 2026 como research preview. Ele cria designs, protótipos, slides, one-pagers, pitch decks, wireframes e peças de marketing, exporta para Canva, PDF, PPTX e HTML e entrega um pacote ao Claude Code. Claude Docs, Slides e Design saíram do beta em 8 de outubro de 2026 em todos os planos, inclusive o Free. Em 1º de dezembro o Claude Design virou um tipo de artifact dentro do Claude em todos os planos; o claude.ai/design separado foi encerrado em 14 de dezembro de 2026, e seus chats e comentários não foram levados junto.
+
+Para devs: o Claude Code também teve um research preview do /design em agosto de 2026. VERIFICAR a situação dele antes de mencionar.
+
+Fontes: claude.com/changelog/claude-science-moving-into-claude; claude.com/docs/claude-science/migration-faq; anthropic.com/news/claude-design-anthropic-labs; claude.com/changelog/docs-slides-design-out-of-beta; claude.com/changelog/claude-design-has-moved-into-claude.</aside>
+</section>
+<section id="news-more" lang="pt-BR">
+<p class="eyebrow">Novidades · Também vale saber</p>
+<h2 style="margin-bottom:32px">Outras novidades dos últimos três meses</h2>
+<table class="tbl tight">
+<tr><th>Data</th><th>O quê</th><th>Por que importa</th></tr>
+<tr><td>set–nov</td><td>Opus 5.5, Haiku 5.5, Fable 5.2</td><td>Modelos novos, vistos na seção 2</td></tr>
+<tr><td>22 out</td><td>Agent Skills doadas à Agentic AI Foundation</td><td>Uma skill não fica presa a um fornecedor</td></tr>
+<tr><td>14 dez</td><td>Plugins API disponível para todos</td><td>Gerenciar plugins por código</td></tr>
+<tr><td>15 dez</td><td>Conversas por voz no Claude Code</td><td>Falar com o agente enquanto trabalha</td></tr>
+<tr><td>15 dez</td><td>Eventos MCP em beta no Claude Code</td><td>Servidores enviam eventos para a sessão</td></tr>
+<tr><td>15 dez</td><td>Sessões SSH no Claude Desktop</td><td>Trabalhar em máquinas remotas pelo app</td></tr>
+<tr><td>16 dez</td><td>OpenTelemetry na Claude Platform; SDK em Rust</td><td>Rastrear o uso da API nas suas ferramentas</td></tr>
+<tr><td>16 dez</td><td>Túneis MCP no Enterprise</td><td>Alcançar servidores MCP internos</td></tr>
+</table>
+<aside>Uns 2 minutos. Leia a tabela de cima para baixo e pare nas linhas que interessam ao público: devs em voz, eventos MCP e SSH; times de plataforma em OpenTelemetry, SDK em Rust e túneis MCP; todo mundo em skills como padrão aberto.
+
+Detalhes:
+- Modelos: Claude Opus 5.5 (22 de setembro), Claude Haiku 5.5 (7 de outubro) e Claude Fable 5.2 com Mythos 5.2 (9 de novembro). A seção 2 trata deles.
+- 22 de outubro: a Anthropic doou as Agent Skills à Agentic AI Foundation, da Linux Foundation, ao lado do MCP. Mais de 70 plataformas suportam skills; uma skill escrita para um agente não fica presa a um fornecedor.
+- 14 de dezembro: a Plugins API ficou disponível para todos, e agora dá para mover chats para projetos.
+- 15 de dezembro: conversas por voz no Claude Code, eventos MCP em beta no Claude Code, sessões SSH no Claude Desktop disponíveis para todos, Design e Slides no Claude Desktop em nuvens de terceiros, e Salesforce no Claude disponível para todos.
+- 16 de dezembro: SDK em Rust para a Claude API, OpenTelemetry na Claude Platform disponível para todos, túneis MCP disponíveis no Enterprise e login em plugins com a conta do Claude.
+
+VERIFICAR: nas entradas de 14 a 16 de dezembro li só os títulos do changelog. A coluna “por que importa” é minha leitura desses títulos; abra cada entrada antes de apresentar.
+
+Notícia da empresa que os gestores podem perguntar: a Anthropic registrou o S-1 em 26 de outubro, precificou o IPO em 18 de novembro e o concluiu em 20 de novembro de 2026.
+
+Fontes: anthropic.com/news; claude.com/changelog; anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation.</aside>
+</section>
+<section id="cc-what" lang="pt-BR">
+<p class="eyebrow">Seção 4 · Claude Code</p>
+<h2>Um agente que trabalha na sua base de código</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1">
+<p class="lead">O Claude Code lê arquivos, roda comandos, edita código e confere o resultado, em loop, até a tarefa ficar pronta.</p>
+<div class="spacer"></div>
+<div class="code">$ claude<br>&gt; descubra por que o teste de pedidos falha e corrija</div>
+</div>
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">O mesmo agente, várias interfaces</p><ul class="bullets"><li>CLI no terminal: todos os recursos, scripts</li><li>Extensões para VS Code e JetBrains</li><li>App desktop: diffs, sessões em paralelo</li><li>Web e mobile: sessões na nuvem</li><li>GitHub Actions, GitLab CI, Code Review</li></ul></div>
+</div>
+</div>
+<div class="rise" style="--i:4;position:relative;width:1664px;height:190px;margin-top:28px;flex:none"><svg aria-label="O loop do agente: ler, planejar, agir, conferir, repetir" width="1664" height="190" viewBox="0 0 1664 190" style="position:absolute;left:0;top:0;width:1664px;height:190px"><rect x="1" y="1" width="294" height="112" rx="18" fill="#FCFAF5" stroke="#D6CDBE" stroke-width="2"/><line x1="316" y1="57" x2="424" y2="57" stroke="#B04E26" stroke-width="4"/><path d="M422 48 L436 57 L422 66 Z" fill="#B04E26"/><rect x="457" y="1" width="294" height="112" rx="18" fill="#FCFAF5" stroke="#D6CDBE" stroke-width="2"/><line x1="772" y1="57" x2="880" y2="57" stroke="#B04E26" stroke-width="4"/><path d="M878 48 L892 57 L878 66 Z" fill="#B04E26"/><rect x="913" y="1" width="294" height="112" rx="18" fill="#FCFAF5" stroke="#D6CDBE" stroke-width="2"/><line x1="1228" y1="57" x2="1336" y2="57" stroke="#B04E26" stroke-width="4"/><path d="M1334 48 L1348 57 L1334 66 Z" fill="#B04E26"/><rect x="1369" y="1" width="294" height="112" rx="18" fill="#1F1E1C" stroke="#1F1E1C" stroke-width="2"/><path d="M1516.0 122 L1516.0 146 Q1516.0 170 1492.0 170 L172.0 170 Q148.0 170 148.0 146 L148.0 138" fill="none" stroke="#B04E26" stroke-width="4" stroke-dasharray="12 10"/><path d="M139.0 138 L148.0 124 L157.0 138 Z" fill="#B04E26"/></svg><p style="position:absolute;left:0px;top:18px;width:296px;margin:0;font-size:30px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:center;white-space:nowrap">Ler</p><p style="position:absolute;left:0px;top:62px;width:296px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#4A4740;text-align:center;white-space:nowrap">arquivos e docs</p><p style="position:absolute;left:456px;top:18px;width:296px;margin:0;font-size:30px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:center;white-space:nowrap">Planejar</p><p style="position:absolute;left:456px;top:62px;width:296px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#4A4740;text-align:center;white-space:nowrap">a abordagem</p><p style="position:absolute;left:912px;top:18px;width:296px;margin:0;font-size:30px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:center;white-space:nowrap">Agir</p><p style="position:absolute;left:912px;top:62px;width:296px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#4A4740;text-align:center;white-space:nowrap">editar e rodar</p><p style="position:absolute;left:1368px;top:18px;width:296px;margin:0;font-size:30px;line-height:1.25;font-weight:600;color:#F7F4EE;text-align:center;white-space:nowrap">Conferir</p><p style="position:absolute;left:1368px;top:62px;width:296px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#CFC8BB;text-align:center;white-space:nowrap">testes e diffs</p><p style="position:absolute;left:532.0px;top:154px;width:600px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#B04E26;text-align:center;white-space:nowrap;background:#F7F4EE;padding:0">Repete até a tarefa terminar</p></div>
+<aside>Comece o bloco de Claude Code (15 minutos no total, incluindo a demo).
+
+Explique o loop: coletar contexto (ler arquivos, buscar), agir (editar, rodar comandos), verificar (testes, build), repetir. A diferença para o chat é que o Claude Code age no seu ambiente, com a sua permissão.
+
+Interfaces, todas rodando o mesmo agente:
+- CLI: a mais completa, com modo headless (claude -p) para scripts e CI.
+- Extensões de IDE para VS Code e JetBrains.
+- App desktop: diffs visuais, várias sessões lado a lado.
+- Web (claude.ai/code) e mobile: as sessões rodam na nuvem da Anthropic, bom para disparar trabalho de qualquer lugar.
+- O Remote Control deixa você comandar uma sessão local pelo celular.
+- GitHub Actions e GitLab CI/CD, além de Code Review automático em pull requests.
+- Tarefas agendadas: /loop para prompts recorrentes numa sessão, e tarefas agendadas na nuvem (antes chamadas de routines) para jobs que rodam num cronograma. A seção 8 trata delas.
+
+Fonte: code.claude.com/docs/en/platforms.</aside>
+</section>
+<section id="cc-context" class="alt" lang="pt-BR">
+<p class="eyebrow">Boa prática 1</p>
+<h2>Conte ao Claude o que ele não vê</h2>
+<div class="grid2">
+<div class="card"><p class="tag">Seja específico</p><p>Diga o arquivo, o sintoma, a restrição e como é o “pronto”. “Corrija o bug do login” é um chute. “O login falha após o timeout da sessão, veja auth/session.ts” é uma tarefa.</p></div>
+<div class="card"><p class="tag">CLAUDE.md</p><p>Notas curtas do projeto, sempre carregadas: comandos de build e teste, convenções, pegadinhas. Mantenha abaixo de umas 200 linhas.</p></div>
+<div class="card"><p class="tag">Regras e skills</p><p>Regras por caminho em .claude/rules só carregam para os arquivos correspondentes. Skills só carregam quando são relevantes.</p></div>
+<div class="card"><p class="tag">Conecte suas ferramentas</p><p>Servidores MCP trazem tickets, logs, dashboards e docs, e você para de copiar do navegador.</p></div>
+</div>
+<aside>A maior causa de resultados ruins é falta de contexto. O Claude vê o repo; ele não vê a thread do Slack, o ticket do Jira nem o que você tentou ontem.
+
+Hábitos práticos:
+- Escreva o prompt como um ticket para um colega novo no time: onde, o quê, por quê e como você vai saber que funcionou.
+- Para uma tarefa nebulosa, peça ao Claude para entrevistar você ou levantar opções primeiro.
+- O CLAUDE.md é carregado em toda sessão. Mantenha curto: comandos, convenções, coisas que o Claude errou duas vezes. Não descreva a arquitetura em detalhes; o Claude consegue ler o código.
+- .claude/rules/ guarda regras com escopo por caminho (por exemplo, só para arquivos em models/).
+- Skills guardam procedimentos mais longos e só são carregadas quando necessário, o que economiza contexto.
+- O MCP conecta os sistemas que o Claude não vê.
+
+Fonte: code.claude.com/docs/en/best-practices (“Tell Claude what it can’t see”); code.claude.com/docs/en/features-overview.</aside>
+</section>
+<section id="cc-check" lang="pt-BR">
+<p class="eyebrow">Boa prática 2</p>
+<h2>Dê ao Claude uma verificação para rodar</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1">
+<p class="lead">O Claude trabalha melhor quando consegue testar o próprio resultado: testes, um build, um linter, um screenshot, uma saída esperada.</p>
+<ul class="bullets" style="margin-top:32px"><li>Diga qual comando prova que funciona</li><li>Peça evidências, não “deve funcionar”</li><li>Use /code-review para um segundo olhar</li></ul>
+</div>
+<div class="col" style="flex:1">
+<p class="small">Um hook Stop que devolve o Claude ao trabalho até os tipos passarem:</p>
+<div class="code">{"hooks": {"Stop": [{"hooks": [{<br>&nbsp;&nbsp;"type": "command",<br>&nbsp;&nbsp;"command": "pnpm tsc --noEmit 1&gt;&amp;2 || exit 2"<br>}]}]}}</div>
+</div>
+</div>
+<aside>A segunda maior alavanca: um ciclo de feedback. Sem uma verificação, o Claude para quando acha que terminou. Com uma verificação, ele para quando ela passa.
+
+Exemplos por papel:
+- Devs: testes unitários, checagem de tipos, build, um screenshot do Playwright.
+- Engenharia de dados: dbt build no modelo alterado, dbt test, comparar a contagem de linhas com a de ontem.
+- DevOps: a saída do terraform plan, um dry run, um container que sobe.
+
+Ferramentas que ajudam:
+- /goal define uma condição de término que o Claude persegue até cumprir.
+- Um hook Stop roda um comando quando o Claude tenta encerrar. Exit code 2 o manda de volta ao trabalho com o erro. O exemplo do slide vem da página de boas práticas da Anthropic.
+- /code-review roda um subagente revisor novo, que não escreveu o código e por isso não é enviesado a favor dele.
+- Peça evidências: a saída dos testes, o diff, o resultado da query.
+
+Fonte: code.claude.com/docs/en/best-practices (“Give Claude a check to run”).</aside>
+</section>
+<section id="cc-enforce" class="alt" lang="pt-BR">
+<p class="eyebrow">Boa prática 3</p>
+<h2>Instruções orientam. Hooks garantem.</h2>
+<div class="grid2">
+<div class="card"><p class="tag">Orientação (em geral seguida)</p><ul class="bullets"><li>Prompts</li><li>CLAUDE.md e regras</li><li>Skills</li></ul><p style="margin-top:16px">Boa para estilo, convenções e preferências.</p></div>
+<div class="card"><p class="tag">Garantia (sempre aplicada)</p><ul class="bullets"><li>Hooks: rodam código antes ou depois das chamadas de ferramentas</li><li>Regras de deny de permissão</li><li>Sandbox e managed settings</li></ul><p style="margin-top:16px">Use para o que não pode ter exceção.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="bar">Se “nunca faça X” é importante, não escreva em maiúsculas. Escreva um hook ou uma regra de deny.</p>
+<aside>Um modelo mental-chave para devs e gestores: instruções em prompts e no CLAUDE.md são seguidas na maior parte das vezes, mas não são garantias. Hooks e regras de permissão são determinísticos.
+
+Exemplos:
+- “Nunca edite arquivos em migrations/”: uma regra de deny para Edit nesse caminho.
+- “Sempre rode o formatador depois de editar”: um hook PostToolUse.
+- “Bloqueie a leitura de arquivos .env”: um hook PreToolUse ou uma regra de deny.
+- “Nunca faça push na main”: uma regra de deny para o comando git push, mais branch protection no servidor.
+
+Gestores: as organizações podem distribuir managed settings para todas as máquinas, assim as regras valem para todo mundo e não podem ser desligadas localmente.
+
+Fonte: code.claude.com/docs/en/best-practices (“Enforce rules that can’t have exceptions”); code.claude.com/docs/en/features-overview (hooks).</aside>
+</section>
+<section id="cc-modes" lang="pt-BR">
+<p class="eyebrow">Modos de permissão</p>
+<h2>Decida quanto o Claude pode fazer sem perguntar</h2>
+<table class="tbl">
+<tr><th>Modo</th><th>O que acontece</th><th>Quando usar</th></tr>
+<tr><td>Manual (padrão)</td><td>Pergunta antes de edições e comandos</td><td>Aprendizado, repos sensíveis</td></tr>
+<tr><td>Accept edits</td><td>Edita arquivos à vontade, pergunta nos comandos</td><td>Código do dia a dia</td></tr>
+<tr><td>Plan</td><td>Lê e planeja, não altera nada</td><td>Mudanças grandes ou vagas</td></tr>
+<tr><td>Auto</td><td>Um classificador barra ações arriscadas, o resto roda</td><td>A maior parte do trabalho interativo</td></tr>
+<tr><td>Don’t ask</td><td>Só ferramentas pré-aprovadas rodam</td><td>CI e scripts</td></tr>
+<tr><td>Bypass</td><td>Nenhuma verificação</td><td>Só em containers isolados</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="small">Regras de deny valem em todos os modos. Shift+Tab alterna os modos na CLI.</p>
+<aside>Percorra a tabela de cima para baixo.
+
+- Manual: o Claude pergunta antes de cada edição e comando. O mais seguro e o mais lento.
+- Accept edits: edições de arquivo passam direto, comandos ainda pedem permissão.
+- Plan mode: só pesquisa e planejamento. Ótimo primeiro passo para mudanças grandes; revise o plano e depois troque de modo.
+- Auto mode: um classificador de segurança analisa cada ação e bloqueia as arriscadas, como jogar um download direto num shell, deploys em produção, force push ou terraform destroy. Segundo a documentação, é o padrão para sessões interativas nas versões recentes, e ele pausa e pergunta a você depois de bloqueios repetidos. As organizações podem desativá-lo.
+- Don’t ask (dontAsk): só rodam as ferramentas que você pré-aprovou, todo o resto é recusado. Feito para CI.
+- Bypass permissions: nenhuma verificação. Só em containers descartáveis e isolados, sem segredos.
+
+Regras de deny sempre se aplicam, qualquer que seja o modo. /sandbox adiciona isolamento no nível do sistema operacional para acesso a arquivos e rede.
+
+Fonte: code.claude.com/docs/en/permission-modes.</aside>
+</section>
+<section id="cc-workflow" class="alt" lang="pt-BR">
+<p class="eyebrow">Um fluxo de trabalho que funciona</p>
+<h2>Explorar, planejar, construir, verificar</h2>
+<div class="grid4">
+<div class="card rise" style="--i:0"><p class="big">1</p><h3>Explorar</h3><p>Deixe o Claude ler o código relevante e fazer perguntas primeiro.</p></div>
+<div class="card rise" style="--i:1"><p class="big">2</p><h3>Planejar</h3><p>Plan mode. Revise o plano antes de qualquer mudança.</p></div>
+<div class="card rise" style="--i:2"><p class="big">3</p><h3>Construir</h3><p>Passos pequenos, com os testes rodando no caminho.</p></div>
+<div class="card rise" style="--i:3"><p class="big">4</p><h3>Verificar</h3><p>Revisão independente, evidências, depois commit e PR.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="row">
+<div class="code" style="flex:1">claude -w feature-x &nbsp;# worktree</div>
+<div class="code" style="flex:1">claude -p "..." --output-format json</div>
+</div>
+<aside>O loop do dia a dia. A maioria das sessões que dão errado pula o passo 1 ou 2 e vai direto para o código.
+
+Escalando:
+- Worktrees: claude -w dá a cada sessão sua própria git worktree, então várias sessões trabalham em paralelo sem pisar uma na outra. Um arquivo .worktreeinclude copia arquivos ignorados, como .env.example, para cada worktree.
+- /batch divide uma mudança grande em unidades (a documentação fala em 5 a 30) e abre um PR para cada uma.
+- Modo headless: claude -p roda um único prompt sem interação. Para scripts e CI, adicione --bare, uma lista explícita em --allowedTools, --permission-mode dontAsk e --output-format json. Limite as execuções com --max-turns e --max-budget-usd.
+
+Antes de qualquer execução sem supervisão, responda a cinco perguntas: O que é “pronto”? Como o Claude se verifica? O que ele pode tocar? Quando ele precisa parar? Quem aprova o resultado?
+
+Não confunda com os workflows dinâmicos da seção 8: este é o loop do dia a dia para uma sessão.
+
+Fonte: code.claude.com/docs/en/best-practices (worktrees, modo headless, execuções sem supervisão).</aside>
+</section>
+<section id="demo1" class="dark" lang="pt-BR">
+<span class="chip">Demo ao vivo · 5 minutos</span>
+<h2>Do ticket ao pull request</h2>
+<div class="row" style="gap:64px">
+<ol class="bullets" style="flex:1">
+<li>Abra um repo real e rode /init para gerar o CLAUDE.md</li>
+<li>Cole um ticket pequeno; peça plan mode primeiro</li>
+<li>Aprove o plano e mude para o auto mode</li>
+<li>Veja o Claude rodar os testes e corrigir a falha</li>
+<li>Rode /code-review e peça para abrir o PR</li>
+</ol>
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">Versão para plataforma de dados</p><p>“Adicione um teste not-null em orders.customer_id no projeto dbt, rode dbt build para esse modelo e corrija o que falhar.”</p></div>
+<div class="card"><p class="tag">Plano B</p><p>Grave a demo na véspera, caso a rede falhe.</p></div>
+</div>
+</div>
+<aside>Faça a demo ao vivo. Escolha um repo que a plateia conheça, com uma suíte de testes que rode em menos de um minuto.
+
+Roteiro:
+1. claude na raiz do repo. Rode /init: o Claude lê o repo e gera um rascunho de CLAUDE.md. Edite uma linha à mão para mostrar que o arquivo é seu.
+2. Cole um ticket pequeno e real. Peça: “Leia o código relevante e proponha um plano. Não altere nada ainda.” (ou Shift+Tab para entrar em plan mode).
+3. Leia o plano em voz alta. Corrija uma coisa. Aprove.
+4. Mude para o auto mode. Deixe o Claude editar e rodar os testes. Destaque o momento em que ele lê a falha e corrige.
+5. Só se der tempo, rode /code-review. Depois peça para fazer commit numa branch e abrir um PR em draft.
+
+Pontos para comentar enquanto ele trabalha: o contexto no prompt, a verificação que ele roda, quais ações precisaram de permissão.
+
+Para um público de times de dados, use a variante com dbt do slide: adicionar um teste, rodar dbt build, corrigir o que falhar.
+
+Tenha uma gravação de backup. Demo ao vivo falha no Wi-Fi de evento.</aside>
+</section>
+<section id="dotclaude-map" class="alt" lang="pt-BR">
+<p class="eyebrow">Seção 5 · A pasta .claude</p>
+<h2>Onde fica o setup de um projeto</h2>
+<div class="row" style="gap:48px">
+<div class="code" style="flex:1.25">meu-repo/<br>├─ CLAUDE.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instruções do time<br>├─ CLAUDE.local.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;suas, no gitignore<br>├─ .mcp.json&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MCP do time<br>└─ .claude/<br>&nbsp;&nbsp;&nbsp;├─ settings.json&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;regras do time<br>&nbsp;&nbsp;&nbsp;├─ settings.local.json suas<br>&nbsp;&nbsp;&nbsp;├─ rules/*.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;notas por tema<br>&nbsp;&nbsp;&nbsp;├─ skills/&lt;name&gt;/SKILL.md<br>&nbsp;&nbsp;&nbsp;├─ agents/*.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subagents<br>&nbsp;&nbsp;&nbsp;├─ commands/*.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;antigo, ainda funciona<br>&nbsp;&nbsp;&nbsp;└─ hooks/*.sh&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scripts dos hooks</div>
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">Commit para o time</p><p>CLAUDE.md, .mcp.json, settings.json, rules, skills, agents, commands e scripts de hooks.</p></div>
+<div class="card"><p class="tag">Só para você</p><p>CLAUDE.local.md e settings.local.json no repositório, mais ~/.claude/ para o setup que vale em todo projeto.</p></div>
+<div class="card"><p class="tag">Nunca faça commit</p><p>~/.claude.json: sua conta, seus servidores MCP pessoais e as pastas confiáveis.</p></div>
+</div>
+</div>
+<aside>Oito minutos para esta seção: três slides mais o mapa de extensões. A ideia: tudo o que molda o Claude Code num repositório fica em poucos arquivos conhecidos, então o time pode revisar isso como código.
+
+Percorra a árvore:
+- CLAUDE.md (ou .claude/CLAUDE.md): instruções carregadas em toda sessão. CLAUDE.local.md: suas notas privadas para este repositório; adicione ao .gitignore você mesmo.
+- .mcp.json: os servidores MCP que o time todo usa. Servidores pessoais ficam em ~/.claude.json.
+- .claude/settings.json: permissões, variáveis de ambiente e hooks, aplicados quer o Claude “concorde” ou não. settings.local.json é o seu ajuste pessoal; o Claude Code o adiciona às exclusões do git quando grava nele.
+- rules/: o CLAUDE.md dividido em arquivos por tema, opcionalmente restritos a caminhos.
+- skills/: uma pasta por skill. commands/: a forma antiga, de arquivo único; ainda funciona, mas o trabalho novo deve ser em skills.
+- agents/: definições de subagents com prompt, ferramentas e modelo próprios.
+- hooks/: não é uma pasta especial, só o lugar de costume para os scripts que seus hooks chamam.
+Também existem, mas pule a não ser que perguntem: output-styles/, workflows/ (a seção 8 trata dele), agent-memory/ e .worktreeinclude na raiz do repositório.
+
+~/.claude/ espelha a pasta do projeto só para você: CLAUDE.md, settings.json, rules, skills, agents e commands que valem para todo projeto na sua máquina. ~/.claude/projects/ guarda a memória automática e as transcrições das sessões (texto puro, então um segredo impresso numa sessão acaba ali).
+
+Fonte: code.claude.com/docs/en/claude-directory (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="dotclaude-memory" lang="pt-BR">
+<p class="eyebrow">A pasta .claude · CLAUDE.md</p>
+<h2>Instruções que o Claude lê em toda sessão</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="flex:1.2">
+<table class="tbl">
+<tr><th>Nível</th><th>Arquivo</th><th>Compartilhado com</th></tr>
+<tr><td>Organização</td><td>CLAUDE.md gerenciado (pela TI)</td><td>Todo mundo</td></tr>
+<tr><td>Você</td><td>~/.claude/CLAUDE.md</td><td>Só você, em todo projeto</td></tr>
+<tr><td>Projeto</td><td>CLAUDE.md ou .claude/CLAUDE.md</td><td>O time, via git</td></tr>
+<tr><td>Local</td><td>CLAUDE.local.md</td><td>Só você, neste repo</td></tr>
+</table>
+<ul class="bullets" style="margin-top:32px"><li>Todos os níveis carregam e se somam; nenhum substitui o outro</li><li>O CLAUDE.md de uma subpasta carrega quando o Claude trabalha nela</li><li>Rode /init para um rascunho; mantenha abaixo de 200 linhas</li></ul>
+</div>
+<div class="col" style="flex:1">
+<div class="code">---<br>paths:<br>&nbsp;&nbsp;- "models/**/*.sql"<br>---<br># Regras de models dbt<br>- Um model por arquivo, snake_case<br>- Todo model tem um teste unique<br><br>Veja @docs/naming.md</div>
+<p class="small">.claude/rules/dbt.md só carrega quando o Claude mexe num arquivo que bate. @caminho importa outro arquivo.</p>
+</div>
+</div>
+<aside>O CLAUDE.md é como você para de se repetir. Coloque nele o que o Claude não consegue deduzir do código: comandos de build e teste, convenções, decisões de arquitetura, “aqui nunca fazemos X”.
+
+Como os níveis funcionam:
+- Gerenciado (organização): no macOS /Library/Application Support/ClaudeCode/CLAUDE.md, no Linux /etc/claude-code/CLAUDE.md, no Windows C:\Program Files\ClaudeCode\CLAUDE.md. Os devs não conseguem excluí-lo.
+- Usuário: ~/.claude/CLAUDE.md para o seu estilo pessoal em todo lugar.
+- Projeto: ./CLAUDE.md ou ./.claude/CLAUDE.md, com commit. Se um repositório já tem AGENTS.md e não tem CLAUDE.md, o Claude Code lê o AGENTS.md.
+- Local: ./CLAUDE.local.md, no gitignore, lido por último no seu nível.
+Os arquivos são somados, não sobrescritos: da pasta mais alta até onde você abriu a sessão, então o mais próximo é lido por último. Se duas instruções conflitarem, o Claude pode seguir qualquer uma, então mantenha tudo coerente.
+
+Rules: .claude/rules/*.md dividem o CLAUDE.md por tema. Sem paths, carregam no início. Com paths, só carregam quando o Claude lê ou edita um arquivo que bate, o que economiza contexto. paths é o único campo de frontmatter que as rules usam.
+
+Imports: @caminho/do/arquivo traz outro arquivo (relativo ao arquivo que importa, até quatro níveis). Imports organizam, mas não economizam contexto.
+
+Comandos: /init rascunha um CLAUDE.md a partir do código (ou sugere melhorias num existente). /memory abre os arquivos e a opção de memória automática. /context all mostra quais arquivos de memória carregaram.
+
+A memória automática é a outra metade: notas que o Claude escreve para si mesmo em ~/.claude/projects/&lt;projeto&gt;/memory/, ligada por padrão, com as primeiras 200 linhas do MEMORY.md carregadas.
+
+Lembre a sala: CLAUDE.md é orientação, não imposição. O próximo slide é a parte imposta.
+
+Fonte: code.claude.com/docs/en/memory (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="dotclaude-settings" class="alt" lang="pt-BR">
+<p class="eyebrow">A pasta .claude · settings.json</p>
+<h2>Settings: a parte que o Claude Code impõe</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">Qual arquivo vence, do mais forte</p><ol class="bullets"><li>Settings gerenciados pela organização</li><li>Flags de linha de comando, como --settings</li><li>.claude/settings.local.json</li><li>.claude/settings.json</li><li>~/.claude/settings.json</li></ol><p style="margin-top:12px">Listas como permissions.allow se somam entre arquivos.</p></div>
+<p class="small">Confira com /status e /permissions. Só JSON: sem comentários, sem vírgula sobrando no fim.</p>
+</div>
+<div class="code" style="flex:1.2">{<br>&nbsp;&nbsp;"permissions": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"allow": ["Bash(dbt build *)",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Bash(npm run test *)"],<br>&nbsp;&nbsp;&nbsp;&nbsp;"deny": ["Read(./.env)",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Read(./.env.*)"]<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;"env": { "DBT_TARGET": "dev" },<br>&nbsp;&nbsp;"hooks": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"PostToolUse": [ … ]<br>&nbsp;&nbsp;}<br>}</div>
+</div>
+<aside>Se o CLAUDE.md é conselho, settings são regras. Três coisas importam mais no settings.json:
+- permissions: regras allow, ask e deny para ferramentas e comandos. Deny vence. O exemplo deixa o Claude rodar builds do dbt e testes do npm sem perguntar, e nunca o deixa ler arquivos .env.
+- env: variáveis de ambiente da sessão.
+- hooks: scripts que rodam em eventos. A seção 7 trata deles com exemplos.
+
+Precedência, do mais forte: settings gerenciados (enviados pela organização via MDM, por arquivo ou pelo console de admin do claude.ai; ninguém consegue sobrescrevê-los localmente), flags de linha de comando, settings.local.json, settings.json e por fim ~/.claude/settings.json. Valores únicos vêm do arquivo mais forte; listas como permissions.allow se somam.
+
+O que vai para o git: settings.json é o contrato do time, revisado como código. settings.local.json é pessoal: quando você responde “Sim, e não pergunte de novo” num pedido de permissão, a regra allow é salva ali. Se você criar esse arquivo à mão, adicione-o ao .gitignore.
+
+Detalhes de segurança que vale saber:
+- Num settings.json com commit, as regras allow e a maioria dos valores de env só valem depois que cada pessoa confia na pasta. Regras deny e ask valem na hora.
+- Os modos padrão auto e bypassPermissions são ignorados quando definidos em arquivos de projeto ou locais, então um repositório não consegue desligar seus avisos de permissão.
+- JSON inválido faz o arquivo ser ignorado. /status mostra quais arquivos de settings carregaram, e claude doctor lista as entradas rejeitadas.
+
+Fonte: code.claude.com/docs/en/settings (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="extend-map" lang="pt-BR">
+<p class="eyebrow">A pasta .claude · O que adicionar, e quando</p>
+<h2>Seis formas de estender o Claude, e quando usar cada uma</h2>
+<table class="tbl">
+<tr><th>Sinal</th><th>Use</th><th>Onde fica</th></tr>
+<tr><td>O Claude errou a mesma coisa duas vezes</td><td>CLAUDE.md</td><td>CLAUDE.md ou .claude/rules/</td></tr>
+<tr><td>Você digita o mesmo prompt toda hora</td><td>Skill</td><td>.claude/skills/&lt;name&gt;/SKILL.md</td></tr>
+<tr><td>Você copia dados de uma aba do navegador</td><td>Servidor MCP</td><td>.mcp.json</td></tr>
+<tr><td>Uma tarefa paralela lota o contexto</td><td>Subagent</td><td>.claude/agents/&lt;name&gt;.md</td></tr>
+<tr><td>Precisa acontecer sempre</td><td>Hook</td><td>A chave hooks em .claude/settings.json</td></tr>
+<tr><td>Outro repo ou outro time quer o mesmo</td><td>Plugin</td><td>Instalado com /plugin</td></tr>
+</table>
+<aside>Esta tabela fecha a seção sobre a pasta .claude e mostra onde cada peça fica. Ela também é o plano do resto do curso: skills e hooks agora, depois workflows, MCP, plugins e subagents. Ela vem da orientação da Anthropic de “montar seu setup aos poucos”: não configure tudo no primeiro dia, adicione cada peça quando sentir a dor que ela resolve.
+
+Leia a tabela como gatilhos:
+- O Claude errou a mesma coisa duas vezes: adicione uma linha ao CLAUDE.md.
+- Você vive colando o mesmo prompt longo: transforme em uma skill.
+- Você vive copiando dados de um navegador: conecte um servidor MCP.
+- Uma tarefa paralela (buscar em logs, ler um arquivo enorme) polui a conversa: use um subagent.
+- Algo precisa acontecer sempre (formatar ao salvar, bloquear um comando): use um hook.
+- Outro repositório ou outro time quer o mesmo setup: empacote como plugin.
+
+Fonte: code.claude.com/docs/en/features-overview.</aside>
+</section>
+<section id="break" class="accent" lang="pt-BR">
+<svg aria-label="Mostrador de relógio com uma fatia de cinco minutos marcada" width="400" height="400" viewBox="0 0 400 400" style="position:absolute;left:1392px;top:500px;width:400px;height:400px"><circle cx="200" cy="200" r="180" fill="none" stroke="#FBF8F2" stroke-opacity="0.45" stroke-width="6"/><line x1="200.0" y1="34.0" x2="200.0" y2="58.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/><line x1="283.0" y1="56.2" x2="271.0" y2="77.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/><line x1="343.8" y1="117.0" x2="323.0" y2="129.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/><line x1="366.0" y1="200.0" x2="342.0" y2="200.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/><line x1="343.8" y1="283.0" x2="323.0" y2="271.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/><line x1="283.0" y1="343.8" x2="271.0" y2="323.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/><line x1="200.0" y1="366.0" x2="200.0" y2="342.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/><line x1="117.0" y1="343.8" x2="129.0" y2="323.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/><line x1="56.2" y1="283.0" x2="77.0" y2="271.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/><line x1="34.0" y1="200.0" x2="58.0" y2="200.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/><line x1="56.2" y1="117.0" x2="77.0" y2="129.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/><line x1="117.0" y1="56.2" x2="129.0" y2="77.0" stroke="#FBF8F2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/><path d="M200 200 L200 70 A130 130 0 0 1 265.0 87.4 Z" fill="#FBF8F2"/><line x1="200" y1="200" x2="200" y2="80" stroke="#1F1E1C" stroke-width="10" stroke-linecap="round"/><line x1="200" y1="200" x2="265.0" y2="87.4" stroke="#1F1E1C" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="200" r="12" fill="#1F1E1C"/></svg>
+<p class="eyebrow">Intervalo · 5 minutos</p>
+<h1>Estique as pernas, pegue um café, volte</h1>
+<p class="lead" style="margin-top:40px;width:1200px">Depois do intervalo: skills, hooks e workflows, depois MCP, casos de uso e erros comuns. Você vai criar sua primeira skill.</p>
+<div class="spacer"></div>
+<p class="small">Antes de recomeçar: abra o Claude Code em qualquer repositório que você tenha no notebook.</p>
+<aside>Intervalo de cinco minutos na marca de 0:51. Se der, coloque um timer na tela.
+
+Peça para todo mundo deixar o Claude Code aberto em um repositório para o exercício prático por volta de 1:03. Quem não tiver repositório pode usar uma pasta nova e vazia; o exercício cria uma skill do zero.</aside>
+</section>
+<section id="skills" class="alt" lang="pt-BR">
+<p class="eyebrow">Seção 6 · Skills</p>
+<h2>Ensine um procedimento ao Claude uma vez só</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1">
+<p class="lead">Uma skill é uma pasta com um arquivo SKILL.md, mais os scripts ou templates de que ela precisa.</p>
+<ul class="bullets" style="margin-top:24px"><li>No início, só o nome e a descrição são carregados</li><li>A skill completa carrega quando a tarefa bate</li><li>Padrão aberto, agora na Agentic AI Foundation</li><li>Funciona no Claude Code, no app do Claude e na API</li></ul>
+</div>
+<div class="code" style="flex:1">---<br>name: dbt-new-model<br>description: Cria um model dbt com<br>&nbsp;&nbsp;testes e docs. Use ao adicionar<br>&nbsp;&nbsp;um novo model ao warehouse.<br>---<br>1. Pergunte a fonte e o grão<br>2. Escreva o SQL em models/marts<br>3. Adicione testes no schema.yml<br>4. Rode dbt build --select no model<br>5. Informe a contagem de linhas</div>
+</div>
+<div class="rise" style="--i:4;position:relative;width:1664px;height:112px;margin-top:40px;flex:none"><svg aria-label="Como uma skill carrega em três etapas" width="1664" height="112" viewBox="0 0 1664 112" style="position:absolute;left:0;top:0;width:1664px;height:112px"><path d="M0 0 L507 0 L547 56.0 L507 112 L0 112 Z" fill="#FCFAF5" stroke="#D6CDBE" stroke-width="2"/><path d="M555 0 L1061 0 L1101 56.0 L1061 112 L555 112 L595 56.0 Z" fill="#F3D9C8" stroke="#F3D9C8" stroke-width="2"/><path d="M1109 0 L1616 0 L1656 56.0 L1616 112 L1109 112 L1149 56.0 Z" fill="#B04E26" stroke="#B04E26" stroke-width="2"/></svg><p style="position:absolute;left:32px;top:18px;width:440px;margin:0;font-size:28px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:left;white-space:nowrap">Sempre carregado</p><p style="position:absolute;left:32px;top:58px;width:440px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#4A4740;text-align:left;white-space:nowrap">nome e descrição</p><p style="position:absolute;left:615px;top:18px;width:440px;margin:0;font-size:28px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:left;white-space:nowrap">Tarefa combina</p><p style="position:absolute;left:615px;top:58px;width:440px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#4A4740;text-align:left;white-space:nowrap">o corpo do SKILL.md</p><p style="position:absolute;left:1169px;top:18px;width:440px;margin:0;font-size:28px;line-height:1.25;font-weight:600;color:#FBF8F2;text-align:left;white-space:nowrap">Só se precisar</p><p style="position:absolute;left:1169px;top:58px;width:440px;margin:0;font-size:24px;line-height:1.25;font-weight:400;color:#FBF8F2;text-align:left;white-space:nowrap">scripts e arquivos</p></div>
+<aside>Doze minutos para skills: uns 7 minutos neste slide, na anatomia e nos dois exemplos, depois 5 minutos de prática.
+
+Skills são a extensão em que mais vale a pena investir, porque elas viajam: o mesmo SKILL.md funciona no Claude Code, nos apps do Claude, na API e no Managed Agents.
+
+Como funciona: no início da sessão, só o nome e a descrição de cada skill são carregados (algumas dezenas de tokens cada). Quando uma tarefa bate com a descrição, o Claude carrega as instruções completas e os arquivos que vêm junto. Assim dá para ter muitas skills sem encher o contexto.
+
+Dicas de escrita:
+- A descrição é o gatilho. Diga o que a skill faz e quando usar.
+- Mantenha os passos concretos e inclua a verificação a rodar no final.
+- Coloque material de referência longo e scripts em arquivos separados na pasta.
+- Para skills com efeitos colaterais (deploy, envio), defina disable-model-invocation: true para que só uma pessoa possa iniciá-las com um slash command.
+- context: fork roda a skill no contexto de um subagent próprio.
+
+Padrão: a Anthropic doou o Agent Skills para a Agentic AI Foundation em 22 de outubro de 2026; mais de 70 plataformas suportam o formato, incluindo ChatGPT, Cursor, GitHub Copilot e VS Code (agentskills.io).
+
+Fontes: code.claude.com/docs/en/features-overview; anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation.</aside>
+</section>
+<section id="skills-anatomy" lang="pt-BR">
+<p class="eyebrow">Skills · Anatomia</p>
+<h2>Uma pasta, um SKILL.md e algumas chaves</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="flex:1">
+<div class="code">.claude/skills/release-notes/<br>├─ SKILL.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obrigatório<br>├─ template.md&nbsp;&nbsp;&nbsp;lido quando precisa<br>└─ scripts/<br>&nbsp;&nbsp;&nbsp;└─ bump.py&nbsp;&nbsp;&nbsp;executado, não lido</div>
+<div class="card"><p class="tag">Onde as skills ficam</p><ul class="bullets"><li>Projeto: .claude/skills/ (com commit)</li><li>Pessoal: ~/.claude/skills/</li><li>Plugin: roda como /plugin:skill</li><li>Organização: settings gerenciados</li></ul></div>
+</div>
+<table class="tbl tight" style="flex:1.25">
+<tr><th>Frontmatter</th><th>O que faz</th></tr>
+<tr><td>description</td><td>Quando usar. É o gatilho</td></tr>
+<tr><td>disable-model-invocation</td><td>Só você inicia, com /nome</td></tr>
+<tr><td>user-invocable: false</td><td>Só o Claude inicia</td></tr>
+<tr><td>allowed-tools</td><td>Ferramentas liberadas sem perguntar</td></tr>
+<tr><td>argument-hint</td><td>Entradas, lidas como $ARGUMENTS ou $0</td></tr>
+<tr><td>context: fork</td><td>Roda num subagent próprio</td></tr>
+<tr><td>paths</td><td>Só para arquivos que batem</td></tr>
+<tr><td>model, effort</td><td>Modelo e esforço naquele turno</td></tr>
+</table>
+</div>
+<aside>Uns 3 minutos. Todo campo é opcional, mas escreva a descrição: é com ela que o Claude compara a tarefa.
+
+Pontos a destacar:
+- No início da sessão só carregam nomes e descrições. O corpo carrega quando a skill roda; os arquivos de apoio só carregam quando o SKILL.md aponta para eles. Scripts rodam sem entrar no contexto. Mantenha o SKILL.md abaixo de 500 linhas e mova material de referência para outros arquivos.
+- Duas formas de rodar uma skill: digitar /nome-da-skill ou descrever a tarefa e deixar o Claude escolher. disable-model-invocation: true é para o que tem efeito colateral (deploy, envio, backfill). user-invocable: false esconde do menu / um conhecimento de fundo.
+- allowed-tools libera ferramentas enquanto a skill está ativa, por exemplo Bash(git log *). disallowed-tools faz o contrário.
+- context: fork com agent: Explore roda a skill num subagent separado, para não encher o seu contexto principal.
+- Uma skill pode trazer hooks próprios no frontmatter.
+- Onde ficam: empresa vence pessoal, pessoal vence projeto quando os nomes coincidem.
+- .claude/commands/deploy.md continua funcionando e roda como /deploy. Movê-lo para .claude/skills/deploy/SKILL.md mantém o mesmo comando e deixa você adicionar arquivos. Se os dois existirem, a skill vence.
+
+Fonte: code.claude.com/docs/en/skills (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="skills-examples" class="alt" lang="pt-BR">
+<p class="eyebrow">Skills · Dois exemplos para copiar</p>
+<h2>Uma o Claude usa sozinho, outra só você</h2>
+<div class="grid2">
+<div class="col">
+<p class="tag" style="font-family:'Space Grotesk',Arial,sans-serif;color:var(--accent);font-size:24px;font-weight:600">release-notes · o Claude pode usar</p>
+<div class="code">---<br>description: Rascunha release notes<br>&nbsp;&nbsp;a partir dos commits recentes.<br>&nbsp;&nbsp;Use quando pedirem release notes.<br>allowed-tools: Bash(git log *)<br>---<br>## Commits recentes<br>!`git log --oneline -30`<br><br>## Tarefa<br>Agrupe em features, fixes e<br>chores. Breaking changes primeiro.<br>Siga o template.md.</div>
+</div>
+<div class="col">
+<p class="tag" style="font-family:'Space Grotesk',Arial,sans-serif;color:var(--accent);font-size:24px;font-weight:600">backfill · só você roda</p>
+<div class="code">---<br>description: Faz backfill de um<br>&nbsp;&nbsp;model dbt num intervalo de datas.<br>disable-model-invocation: true<br>argument-hint: [model] [de] [até]<br>---<br>Faça backfill de $0 de $1 a $2.<br>1. dbt build --select $0 no<br>&nbsp;&nbsp;&nbsp;target dev para essas datas<br>2. Compare as linhas por dia<br>3. Mostre o diff e pare antes<br>&nbsp;&nbsp;&nbsp;de qualquer coisa em prod</div>
+<p class="small">Para rodar: /backfill fct_orders 2026-12-01 2026-12-07</p>
+</div>
+</div>
+<aside>Uns 3 minutos. Dois padrões cobrem a maioria das skills de time.
+
+release-notes (esquerda): o Claude pode iniciá-la sozinho quando alguém pede release notes. A linha com !`git log --oneline -30` roda antes de o Claude ver a skill, e a saída substitui a linha, então o Claude já começa com os commits reais, sem precisar ir buscar. allowed-tools deixa rodar git log sem pedido de permissão. O template.md fica na mesma pasta e só é lido quando precisa.
+
+backfill (direita): disable-model-invocation: true significa que o Claude nunca a inicia sozinho; uma pessoa digita /backfill com três argumentos. $0, $1 e $2 são os argumentos por posição ($ARGUMENTS são todos). O último passo é uma verificação que para antes de produção, o hábito a copiar em qualquer skill com efeito colateral.
+
+Dicas:
+- Se uma skill não dispara, a causa quase sempre é a descrição. Diga o que ela faz e quando usar, com o uso principal primeiro.
+- Um comando !` ` que falha interrompe a skill, então mantenha esses comandos seguros e rápidos.
+- A organização pode desligar os comandos !` ` com disableSkillShellExecution nos settings.
+
+Fonte: code.claude.com/docs/en/skills (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="hands-on" class="dark" lang="pt-BR">
+<span class="chip">Mão na massa · 5 minutos</span>
+<h2>Crie sua primeira skill</h2>
+<div class="row" style="gap:64px">
+<ol class="bullets" style="flex:1">
+<li>Escolha uma tarefa que você repete toda semana</li>
+<li>Peça ao Claude: “Me ajude a escrever uma skill para isso. Me entreviste primeiro.”</li>
+<li>Salve em .claude/skills/&lt;name&gt;/SKILL.md</li>
+<li>Abra uma nova sessão e peça a tarefa com suas palavras</li>
+<li>Confira se a skill carrega e depois refine a descrição</li>
+</ol>
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">Ideias</p><p>Descrição de PR no formato do seu time · Release notes a partir dos PRs mergeados · Novo model dbt com testes · Resumo de incidente a partir de um log · Status semanal a partir do Jira</p></div>
+</div>
+</div>
+<aside>Cinco minutos, todo mundo no notebook. Circule pela sala. Se o tempo estiver curto, pule a entrevista do passo 2 e peça para escreverem a descrição à mão.
+
+Passos:
+1. Escolha algo que você faz toda semana e sempre explica do mesmo jeito.
+2. Peça ao Claude Code para te entrevistar e rascunhar a skill. A Anthropic também oferece uma skill chamada skill-creator que ajuda nisso.
+3. Salve como .claude/skills/your-skill-name/SKILL.md no repositório (ou em ~/.claude/skills para skills pessoais).
+4. Abra uma nova sessão e peça a tarefa com suas palavras, sem citar a skill.
+5. Se ela não disparou, o problema é a descrição: deixe mais claro o quê e quando.
+
+Erros comuns: descrição vaga (“ajuda com dados”), passos sem verificação no final e skills com efeitos colaterais sem disable-model-invocation.
+
+Debrief em menos de um minuto: peça para duas pessoas lerem a descrição em voz alta.</aside>
+</section>
+<section id="hooks-what" lang="pt-BR">
+<p class="eyebrow">Seção 7 · Hooks</p>
+<h2>Hooks: seu código nos eventos do Claude Code</h2>
+<div class="grid2">
+<div class="card"><p class="tag">Eventos mais usados</p><ul class="bullets"><li>PreToolUse: antes de uma ferramenta, pode bloquear</li><li>PostToolUse: depois de uma ferramenta dar certo</li><li>UserPromptSubmit, SessionStart: somam contexto</li><li>Notification, Stop: o Claude espera ou termina</li></ul></div>
+<div class="card"><p class="tag">Como um hook de comando responde</p><ul class="bullets"><li>Exit 0: sem objeção, as permissões seguem normais</li><li>Exit 2: bloqueia, e o stderr vai para o Claude</li><li>JSON no stdout: allow, ask ou deny, com motivo</li></ul></div>
+<div class="card"><p class="tag">Onde os hooks ficam</p><ul class="bullets"><li>A chave hooks em qualquer settings.json</li><li>O hooks/hooks.json de um plugin</li><li>O frontmatter de uma skill ou subagent</li></ul></div>
+<div class="card"><p class="tag">Tipos de handler</p><ul class="bullets"><li>command: um script de shell (o mais comum)</li><li>http, mcp_tool: chamam uma URL ou ferramenta MCP</li><li>prompt, agent: um modelo Claude decide</li></ul></div>
+</div>
+<aside>Oito minutos para hooks: este slide e depois dois exemplos que funcionam.
+
+A ideia da boa prática 3, agora concreta: o CLAUDE.md pede, os hooks garantem. Um hook é um handler que o Claude Code roda num ponto fixo do seu ciclo, toda vez, independentemente do que o modelo decidir.
+
+Eventos: são muitos (mais de trinta), mas a maioria dos times usa poucos. PreToolUse roda antes de uma chamada de ferramenta e é o único comum que pode impedi-la. PostToolUse roda depois de uma chamada bem-sucedida (formatação, lint). SessionStart e UserPromptSubmit podem somar contexto. Notification dispara quando o Claude precisa de você, Stop quando ele termina uma resposta. Um matcher como "Edit|Write" ou "Bash" limita quais ferramentas disparam o hook.
+
+Respostas: o hook recebe JSON no stdin (nome da ferramenta, entrada, id da sessão). Exit 0 significa sem objeção, e o fluxo normal de permissões continua. Exit 2 bloqueia, e o texto do stderr volta para o Claude para ele mudar de rumo. Para mais controle, saia com 0 e imprima JSON com permissionDecision allow, ask ou deny. Deny vale em qualquer modo de permissão. Quando vários hooks respondem, o mais restritivo vence.
+
+Onde: ~/.claude/settings.json (você), .claude/settings.json (time, com commit), settings.local.json, settings gerenciados (organização), plugins e o frontmatter de uma skill ou subagent. /hooks lista o que está ativo. "disableAllHooks": true desliga todos, exceto os gerenciados.
+
+Tipos: command é o padrão. prompt pede um sim ou não a um modelo Claude; agent (experimental) roda um subagent que pode ler arquivos e rodar comandos antes de decidir.
+
+Segurança: hooks rodam comandos de shell com os direitos do seu usuário. Revise scripts de hooks nos pull requests como qualquer outro código.
+
+Fonte: code.claude.com/docs/en/hooks-guide (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="hooks-guard" class="alt" lang="pt-BR">
+<p class="eyebrow">Hooks · Exemplo 1 · PreToolUse</p>
+<h2>Bloqueie edições em arquivos protegidos</h2>
+<div class="row" style="gap:40px">
+<div class="col" style="flex:1.2">
+<p class="tag" style="font-family:'Space Grotesk',Arial,sans-serif;color:var(--accent);font-size:24px;font-weight:600">.claude/settings.json</p>
+<div class="code">{<br>&nbsp;&nbsp;"hooks": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"PreToolUse": [{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"matcher": "Edit|Write",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hooks": [{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"type": "command",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"command":<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard.sh"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}]<br>&nbsp;&nbsp;&nbsp;&nbsp;}]<br>&nbsp;&nbsp;}<br>}</div>
+</div>
+<div class="col" style="flex:1">
+<p class="tag" style="font-family:'Space Grotesk',Arial,sans-serif;color:var(--accent);font-size:24px;font-weight:600">.claude/hooks/guard.sh</p>
+<div class="code">#!/bin/bash<br>FILE=$(jq -r '.tool_input.file_path // ""')<br>for p in .env package-lock.json .git/; do<br>&nbsp;&nbsp;if [[ "$FILE" == *"$p"* ]]; then<br>&nbsp;&nbsp;&nbsp;&nbsp;echo "Bloqueado: $FILE é protegido" &gt;&amp;2<br>&nbsp;&nbsp;&nbsp;&nbsp;exit 2<br>&nbsp;&nbsp;fi<br>done<br>exit 0</div>
+<p class="small">O exit 2 cancela a edição e diz o motivo ao Claude, que pode seguir por outro caminho.</p>
+</div>
+</div>
+<aside>Uns 3 minutos. Este é o padrão para qualquer regra do tipo “nunca mexa em X”.
+
+Como funciona:
+1. O Claude vai chamar Edit ou Write. O matcher "Edit|Write" manda essa chamada para o guard.sh, com os detalhes em JSON no stdin.
+2. O script lê tool_input.file_path com jq e compara com os padrões protegidos.
+3. Se bater, imprime um motivo no stderr e sai com 2. O Claude Code cancela a edição e passa o motivo ao Claude.
+4. Senão, sai com 0 e o fluxo normal de permissões continua.
+
+Setup: salve o script, rode chmod +x .claude/hooks/guard.sh, faça commit dos dois arquivos e confira com /hooks. $CLAUDE_PROJECT_DIR faz o caminho funcionar de qualquer subpasta. Precisa do jq instalado.
+
+A versão da documentação também bloqueia quando não consegue ler a entrada (jq -e) e normaliza caminhos do Windows; use essa em produção.
+
+Limites: isto protege as ferramentas Edit e Write, não comandos de shell. Combine com regras deny como Edit(/.env) e Read(./.env), e adicione um hook para Bash. A documentação tem um exemplo para Bash que bloqueia qualquer comando com “drop table”. Para um time de dados: bloqueie dbt run --target prod no shell do Claude.
+
+Fonte: code.claude.com/docs/en/hooks-guide, “Block edits to protected files” (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="hooks-format" lang="pt-BR">
+<p class="eyebrow">Hooks · Exemplo 2 · PostToolUse e Stop</p>
+<h2>Lint a cada edição e testes antes de parar</h2>
+<div class="row" style="gap:40px">
+<div class="col" style="flex:1.2">
+<p class="tag" style="font-family:'Space Grotesk',Arial,sans-serif;color:var(--accent);font-size:24px;font-weight:600">.claude/settings.json, dentro de “hooks”</p>
+<div class="code">"PostToolUse": [{<br>&nbsp;&nbsp;"matcher": "Edit|Write",<br>&nbsp;&nbsp;"hooks": [{<br>&nbsp;&nbsp;&nbsp;&nbsp;"type": "command",<br>&nbsp;&nbsp;&nbsp;&nbsp;"command":<br>&nbsp;&nbsp;&nbsp;&nbsp;"\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/lint.sh"<br>&nbsp;&nbsp;}]<br>}],<br>"Stop": [{<br>&nbsp;&nbsp;"hooks": [{<br>&nbsp;&nbsp;&nbsp;&nbsp;"type": "agent",<br>&nbsp;&nbsp;&nbsp;&nbsp;"prompt": "Rode os testes unitários. $ARGUMENTS"<br>&nbsp;&nbsp;}]<br>}]</div>
+</div>
+<div class="col" style="flex:1">
+<p class="tag" style="font-family:'Space Grotesk',Arial,sans-serif;color:var(--accent);font-size:24px;font-weight:600">.claude/hooks/lint.sh</p>
+<div class="code">#!/bin/bash<br>f=$(jq -r '.tool_input.file_path')<br>case "$f" in<br>&nbsp;&nbsp;*.py)&nbsp;&nbsp;ruff format "$f"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ruff check "$f" &gt;&amp;2 || exit 2 ;;<br>&nbsp;&nbsp;*.sql) sqlfluff fix "$f" ;;<br>&nbsp;&nbsp;*.ts|*.js) npx prettier --write "$f" ;;<br>esac<br>exit 0</div>
+<p class="small">Os erros de lint vão para o stderr com exit 2, então o Claude os lê e corrige o código.</p>
+</div>
+</div>
+<aside>Uns 3 minutos. Dois hooks que fazem toda sessão seguir os padrões do time.
+
+PostToolUse (lint.sh): roda depois de todo Edit ou Write bem-sucedido. Formata o arquivo com a ferramenta certa para o tipo: ruff para Python, sqlfluff para SQL (projetos dbt precisam de um .sqlfluff), Prettier para TypeScript e JavaScript. Se o ruff check achar problemas, o script os imprime no stderr e sai com 2. A edição já aconteceu, então nada é desfeito, mas o Claude vê os erros e corrige no passo seguinte. Troque pelo seu formatador e linter.
+
+A versão mais simples da documentação é uma linha só no settings.json: o jq lê o caminho do arquivo e npx prettier --write o formata.
+
+Stop (hook agent): quando o Claude está para terminar, um subagent roda os testes unitários. Se falharem, o hook responde ok: false com um motivo e o Claude continua trabalhando. $ARGUMENTS insere a entrada do hook. Hooks agent são experimentais; em produção, use um hook command que roda os testes e sai com 2 em caso de falha. Adicione uma regra allow como Bash(npm test *) para os testes não pedirem permissão. O Claude Code deixa de respeitar um hook Stop depois de oito bloqueios seguidos, para um teste quebrado não prender a sessão.
+
+Um terceiro ganho fácil para citar: um hook Notification em ~/.claude/settings.json que mostra uma notificação no desktop quando o Claude está esperando por você.
+
+Fonte: code.claude.com/docs/en/hooks-guide (“Auto-format code after edits”, “Agent-based hooks”), verificado em 17 de dezembro de 2026.</aside>
+</section>
+<section id="wf-what" lang="pt-BR">
+<p class="eyebrow">Seção 8 · Workflows</p>
+<h2>Workflows: um script comanda os agentes</h2>
+<div class="grid2">
+<div class="col">
+<div class="card rise" style="--i:0"><p class="tag">Subagents e skills</p><h3>O Claude guarda o plano</h3><p>Ele decide o próximo passo a cada turno, e todo resultado entra no contexto dele.</p></div>
+<div class="card rise" style="--i:1"><p class="tag">Workflow dinâmico</p><h3>Um script guarda o plano</h3><p>Dezenas a centenas de agentes por execução. Os resultados ficam no script, e uma execução parada pode ser retomada.</p></div>
+<p class="small">Salvo em .claude/workflows/ para o time ou em ~/.claude/workflows/ só para você. Roda como /nome.</p>
+</div>
+<div class="code">export const meta = {<br>&nbsp;&nbsp;name: 'audit-routes',<br>&nbsp;&nbsp;description: 'Audit routes for auth',<br>}<br>const found = await agent(<br>&nbsp;&nbsp;'List every .ts file in src/routes/',<br>&nbsp;&nbsp;{ schema: filesSchema })<br>const audits = await pipeline(<br>&nbsp;&nbsp;found.files,<br>&nbsp;&nbsp;f =&gt; agent(`Audit ${f} for auth`))<br>return audits.filter(Boolean)</div>
+</div>
+<aside>Dez minutos para workflows: este slide, depois execuções manuais, depois as automáticas.
+
+Não é o loop do dia a dia (explorar, planejar, construir, verificar) da seção 4. Aqui workflow significa um workflow dinâmico do Claude Code: um script JavaScript que o Claude escreve para a sua tarefa e que um runtime executa em segundo plano, enquanto sua sessão fica livre.
+
+Quando usar: a tarefa precisa de mais agentes do que uma conversa consegue coordenar, ou você quer a orquestração como um script que dá para ler e rodar de novo. Exemplos da documentação: uma varredura de bugs na base de código inteira, uma migração de 500 arquivos, uma pesquisa com fontes conferidas umas contra as outras, um plano difícil rascunhado de vários ângulos.
+
+O script é JavaScript comum. agent() inicia um subagent, pipeline() roda um por item de uma lista, parallel() roda vários ao mesmo tempo e phase() agrupa agentes na tela de progresso. O schema está abreviado no slide. O script em si não lê arquivos nem roda comandos; só os agentes dele fazem isso.
+
+Padrão de qualidade: agentes independentes podem conferir as descobertas uns dos outros antes de qualquer relatório. O /deep-research que já vem no Claude Code faz isso: ele vota em cada afirmação e descarta o que não passa na conferência cruzada.
+
+Limites: até 16 agentes ao mesmo tempo por padrão, no máximo 1.000 chamadas de agente por execução, até 4.096 itens numa chamada de pipeline ou parallel, e nenhuma interação sua no meio da execução.
+
+Custo: uma execução pode gastar muito mais tokens do que fazer a tarefa na conversa. Um aviso de “Large workflow” aparece acima de 25 agentes ou de cerca de 1,5 milhão de tokens previstos. Teste primeiro em um diretório.
+
+Disponibilidade: planos pagos, a API, Amazon Bedrock, Google Cloud e Microsoft Foundry. No Pro, ative em /config. Administradores podem desligar workflows para todos com disableWorkflows nos managed settings.
+
+Fonte: code.claude.com/docs/en/workflows (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="wf-manual" class="alt" lang="pt-BR">
+<p class="eyebrow">Workflows · Manual: você inicia</p>
+<h2>Manual: você pede, aprova e acompanha</h2>
+<div class="grid3">
+<div class="card rise" style="--i:0"><p class="tag">1 · Inicie</p><h3>Peça, ou rode um salvo</h3><p>Escreva ultracode ou “use um workflow” no prompt, ou rode /deep-research ou um comando que você salvou.</p></div>
+<div class="card rise" style="--i:1"><p class="tag">2 · Aprove</p><h3>Leia o plano antes</h3><p>O Claude Code mostra as fases. Rode, veja o script ou recuse. Ctrl+G abre o script no seu editor.</p></div>
+<div class="card rise" style="--i:2"><p class="tag">3 · Acompanhe e guarde</p><h3>Abra /workflows</h3><p>Entre em qualquer agente, pause com p, pare com x. Aperte s para salvar a execução como comando.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="code">ultracode: audite todos os endpoints da API em src/routes/ atrás de checagens de auth faltando<br>/deep-research Como o Iceberg e o Delta Lake tratam evolução de schema hoje?<br>Rode /audit-routes em src/routes/admin/</div>
+<aside>Uns 4 minutos. Manual significa que uma pessoa decide que esta tarefa vai virar um workflow.
+
+Iniciar: coloque a palavra-chave ultracode num prompt que você digita, ou simplesmente diga “use um workflow”. O Claude escreve um script para a tarefa em vez de trabalhar nela turno a turno. A palavra-chave muda como o trabalho é organizado, não o que é permitido: as chamadas de ferramenta de cada agente passam pelas mesmas checagens de permissão e pelo mesmo sandbox do resto da sessão. Para usar a palavra sem iniciar um workflow, coloque-a entre crases, ou desligue a palavra-chave em /config.
+
+Rodar um salvo: o /deep-research já vem com o Claude Code. Os workflows que você salva aparecem no menu / ao lado dele. Passe a entrada em palavras comuns, como na terceira linha: “Rode /audit-routes em src/routes/admin/”. O script recebe isso como args.
+
+Aprovar: nos modos padrão e accept-edits, o Claude Code pergunta a cada execução, a não ser que você tenha escolhido “não perguntar de novo” para aquele workflow salvo neste projeto. No auto mode, ele pergunta só na primeira execução. O app Desktop mostra um card com Once, Always e Deny.
+
+Acompanhar: /workflows lista as execuções. A tela de progresso mostra cada fase e seus agentes, com prompts, chamadas de ferramenta e resultados. p pausa ou retoma, x para, r reinicia um agente. Se você sair da sessão, a execução não continua sozinha: retome a sessão e peça ao Claude para relançá-la. Agentes que já terminaram devolvem os resultados salvos.
+
+Guardar: aperte s numa execução que fez o que você queria. Salve em .claude/workflows/ para compartilhar pelo repositório, ou em ~/.claude/workflows/ para guardar só para você. Se os dois tiverem um com o mesmo nome, o do projeto roda. Para mudar um script salvo, edite o arquivo .js, ou rode /workflow-authoring e peça ao Claude; depois /reload-skills. Plugins também podem trazer workflows, com o nome /nome-do-plugin:nome-do-workflow.
+
+Conselho para a sala: comece pelo manual. Rode em um diretório, leia o script, depois amplie.
+
+Fonte: code.claude.com/docs/en/workflows (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="wf-auto" lang="pt-BR">
+<p class="eyebrow">Workflows · Automático: começa sem você</p>
+<h2>Automático: o Claude ou um gatilho inicia</h2>
+<table class="tbl tight">
+<tr><th>Quem inicia</th><th>Como</th><th>Bom para</th></tr>
+<tr><td>O Claude decide</td><td>/effort ultracode: o Claude planeja um workflow para cada tarefa grande</td><td>Uma sessão de trabalho pesado; desligue depois</td></tr>
+<tr><td>Um cronograma</td><td>Uma tarefa na nuvem criada com /schedule, uma tarefa do Desktop ou /loop 30m numa sessão aberta</td><td>Checagens noturnas, relatórios semanais de drift</td></tr>
+<tr><td>Um evento</td><td>O gatilho de GitHub ou de API de uma tarefa agendada, ou a GitHub Action com um prompt</td><td>Cada novo pull request, cada deploy</td></tr>
+<tr><td>Um pipeline</td><td>claude -p “Run /audit-routes” com a regra de permissão Workflow(audit-routes)</td><td>Etapas de CI e scripts de deploy</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="grid2">
+<div class="bar"><p class="small">A palavra ultracode só funciona num prompt que uma pessoa digita. Em claude -p, num prompt agendado ou num comentário de PR, chame um workflow salvo pelo nome.</p></div>
+<div class="bar"><p class="small">Antes de automatizar: rode uma vez à mão, salve, permita só aquele workflow, defina tamanho e orçamento, e diga quem lê o resultado.</p></div>
+</div>
+<aside>Uns 4 minutos. Automático significa que o trabalho começa sem alguém digitar o pedido.
+
+O Claude decide: /effort ultracode liga o planejamento automático de workflows na sessão. O Claude planeja um workflow para cada tarefa grande, às vezes vários em sequência (entender o código, fazer a mudança, verificar). Cada pedido passa a gastar mais tokens e a demorar mais, e o aviso de Large workflow e a aprovação da primeira execução no auto mode são pulados. Desligue com /effort ultracode off. A configuração ultracode torna isso o padrão para toda sessão; a maioria das pessoas não deve usá-la.
+
+Por cronograma: as tarefas agendadas na nuvem (antes chamadas de routines; crie uma com /schedule ou em claude.ai/code/routines) rodam na nuvem da Anthropic num clone novo, no máximo uma vez por hora, com auto mode nas permissões por padrão. As tarefas agendadas do Desktop rodam na sua máquina, com seus arquivos locais. /loop repete um prompt enquanto uma sessão fica aberta, com intervalos a partir de 1 minuto, e pode rodar uma skill de novo: /loop 20m /review-pr 1234.
+
+Por evento: uma tarefa agendada também pode ter um gatilho de GitHub (por exemplo, um novo pull request) ou um gatilho de API que um script de deploy ou uma ferramenta de monitoramento chama. A GitHub Action do Claude Code responde a menções @claude no modo interativo, e roda sozinha no modo de automação quando o arquivo do workflow passa um input prompt, inclusive num cron.
+
+Num pipeline: claude -p e o Agent SDK podem rodar um workflow salvo pelo nome. Ninguém está lá para aprovar, então a chamada passa pelas suas regras de permissão: adicione Workflow(audit-routes) às regras de allow para aquele workflow. Adicione --max-turns, --max-budget-usd e uma lista curta em --allowedTools, como em qualquer execução headless.
+
+Por que a palavra-chave é limitada: um prompt -p, um prompt agendado, um webhook ou um comentário de PR nunca iniciam um workflow via ultracode. Isso impede que o comentário de um estranho dispare cem agentes.
+
+Em nome de quem: uma tarefa agendada na nuvem pertence a uma pessoa. Os commits, pull requests e mensagens no Slack aparecem como dessa pessoa, e as execuções contam no plano dela.
+
+Exemplo de plataforma de dados: uma tarefa agendada noturna que checa atualização e contagem de linhas nas tabelas Iceberg e posta um resumo no Slack, com uma pessoa lendo toda manhã.
+
+Fontes: code.claude.com/docs/en/workflows, /routines, /scheduled-tasks e /github-actions (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="mcp" lang="pt-BR">
+<p class="eyebrow">Seção 9 · MCP e plugins</p>
+<h2>MCP: um padrão para conectar ferramentas e dados</h2>
+<div class="grid3">
+<div class="card"><p class="tag">O que faz</p><p>Um servidor MCP expõe ferramentas e dados de um sistema (Jira, GitHub, um banco de dados, Datadog) para qualquer cliente MCP: Claude Code, os apps do Claude, outros agentes.</p></div>
+<div class="card"><p class="tag">Novidades de 2026</p><ul class="bullets"><li>Servidores stateless, mais fáceis de escalar</li><li>Checagens de OAuth mais rígidas</li><li>Extensões MCP Apps e MCP Tasks</li><li>Autorização gerenciada para empresas</li></ul></div>
+<div class="card"><p class="tag">No Claude Code</p><div class="code" style="font-size:24px">claude mcp add<br>/mcp</div><p style="margin-top:16px">Os schemas das ferramentas carregam sob demanda, então vários servidores não lotam o contexto.</p></div>
+</div>
+<div class="rise" style="--i:4;position:relative;width:1664px;height:196px;margin-top:32px;flex:none"><svg aria-label="Clientes MCP à esquerda se conectam via MCP aos servidores à direita" width="1664" height="196" viewBox="0 0 1664 196" style="position:absolute;left:0;top:0;width:1664px;height:196px"><rect x="1" y="4" width="340" height="56" rx="28" fill="#FCFAF5" stroke="#D6CDBE" stroke-width="2"/><path d="M342 32.0 C520 32.0 632 98.0 758 98.0" fill="none" stroke="#B04E26" stroke-width="3"/><rect x="1" y="70" width="340" height="56" rx="28" fill="#FCFAF5" stroke="#D6CDBE" stroke-width="2"/><path d="M342 98.0 C520 98.0 632 98.0 758 98.0" fill="none" stroke="#B04E26" stroke-width="3"/><rect x="1" y="136" width="340" height="56" rx="28" fill="#FCFAF5" stroke="#D6CDBE" stroke-width="2"/><path d="M342 164.0 C520 164.0 632 98.0 758 98.0" fill="none" stroke="#B04E26" stroke-width="3"/><rect x="1323" y="2" width="340" height="44" rx="24" fill="#1F1E1C"/><path d="M906 98.0 C1032 98.0 1143 24.0 1323 24.0" fill="none" stroke="#B04E26" stroke-width="3"/><rect x="1323" y="50" width="340" height="44" rx="24" fill="#1F1E1C"/><path d="M906 98.0 C1032 98.0 1143 72.0 1323 72.0" fill="none" stroke="#B04E26" stroke-width="3"/><rect x="1323" y="98" width="340" height="44" rx="24" fill="#1F1E1C"/><path d="M906 98.0 C1032 98.0 1143 120.0 1323 120.0" fill="none" stroke="#B04E26" stroke-width="3"/><rect x="1323" y="146" width="340" height="44" rx="24" fill="#1F1E1C"/><path d="M906 98.0 C1032 98.0 1143 168.0 1323 168.0" fill="none" stroke="#B04E26" stroke-width="3"/><circle cx="832" cy="98.0" r="74" fill="#B04E26"/></svg><p style="position:absolute;left:1px;top:17px;width:340px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:center;white-space:nowrap">Claude Code</p><p style="position:absolute;left:1px;top:83px;width:340px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:center;white-space:nowrap">Apps do Claude</p><p style="position:absolute;left:1px;top:149px;width:340px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#1F1E1C;text-align:center;white-space:nowrap">Seus agentes</p><p style="position:absolute;left:1323px;top:9px;width:340px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#F7F4EE;text-align:center;white-space:nowrap">Jira</p><p style="position:absolute;left:1323px;top:57px;width:340px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#F7F4EE;text-align:center;white-space:nowrap">GitHub</p><p style="position:absolute;left:1323px;top:105px;width:340px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#F7F4EE;text-align:center;white-space:nowrap">Banco de dados</p><p style="position:absolute;left:1323px;top:153px;width:340px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#F7F4EE;text-align:center;white-space:nowrap">Datadog</p><p style="position:absolute;left:758px;top:76.0px;width:148px;margin:0;font-size:32px;line-height:1.25;font-weight:700;color:#FBF8F2;text-align:center;white-space:nowrap">MCP</p></div>
+<div class="spacer"></div>
+<p class="bar">Trate um servidor MCP como uma dependência: veja quem o escreveu e o que ele acessa.</p>
+<aside>MCP, plugins e agentes dividem 10 minutos: uns 5 neste slide e em plugins, 5 em agentes.
+
+O MCP é o protocolo aberto que a Anthropic lançou no fim de 2024. A Anthropic o doou para a Agentic AI Foundation (sob a Linux Foundation) em 9 de dezembro de 2025.
+
+A atualização da spec de 28 de julho de 2026 foi a maior até agora: servidores podem ser stateless (sem sessões fixas, mais fáceis de rodar atrás de um load balancer), a validação do emissor OAuth passou a ser obrigatória, uma política de depreciação de 12 meses, duas extensões oficiais (MCP Apps para UI interativa, MCP Tasks para trabalhos de longa duração) e a Enterprise Managed Authorization, para que admins controlem em quais servidores as pessoas podem fazer login. Fonte: venturebeat.com (MCP just got its biggest update ever), julho de 2026.
+
+No Claude Code: adicione um servidor com claude mcp add, confira o status com /mcp e veja o que está ocupando seu contexto com /context. A busca de ferramentas carrega os schemas só quando precisa.
+
+Segurança: um servidor MCP roda com o acesso que você der a ele. Prefira servidores oficiais, revise os da comunidade, use credenciais somente leitura quando puder e lembre que dados retornados por uma ferramenta podem trazer prompt injection.
+
+Exemplo de plataforma de dados: um servidor MCP do Athena ou do warehouse para consultas, mais a API REST do Airflow para o status das DAGs.</aside>
+</section>
+<section id="plugins" class="alt" lang="pt-BR">
+<p class="eyebrow">Plugins e marketplaces</p>
+<h2>Empacote um setup uma vez e compartilhe com todos os times</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1">
+<p class="lead">Um plugin reúne skills, subagents, hooks, slash commands e servidores MCP em uma única unidade instalável.</p>
+<ul class="bullets" style="margin-top:24px"><li>Instale de um marketplace com /plugin</li><li>Sua empresa pode ter o próprio marketplace</li><li>Instale por usuário, por projeto ou localmente</li><li>Admins podem liberar ou bloquear plugins</li></ul>
+</div>
+<div class="code" style="flex:1">data-platform-plugin/<br>├─ .claude-plugin/plugin.json<br>├─ skills/<br>│&nbsp;&nbsp;├─ dbt-new-model/SKILL.md<br>│&nbsp;&nbsp;└─ backfill/SKILL.md<br>├─ agents/sql-reviewer.md<br>├─ hooks/hooks.json<br>└─ .mcp.json</div>
+</div>
+<aside>Plugins são o caminho para um setup que funciona para uma pessoa virar o padrão do time.
+
+Estrutura: um manifesto .claude-plugin/plugin.json mais pastas para skills, agents, hooks e um .mcp.json para os servidores MCP. Instale com /plugin a partir de um marketplace. A Anthropic mantém um marketplace oficial (claude-plugins-official), e qualquer time pode hospedar um marketplace em um repositório git.
+
+Escopos: usuário (todos os seus projetos), projeto (versionado no repositório para o time inteiro receber) ou local.
+
+Segurança: plugins rodam com os seus privilégios. Hooks executam comandos de shell; servidores MCP podem acessar sistemas. Trate um plugin como qualquer dependência de terceiros. Organizações podem usar managed settings para liberar só marketplaces aprovados e bloquear o resto.
+
+O mesmo formato de plugin também funciona nos apps do Claude para skills e conectores.
+
+Exemplo no slide: um plugin de plataforma de dados com duas skills, um subagent revisor de SQL, um hook de formatação e o servidor MCP do warehouse.
+
+Fonte: code.claude.com/docs/en/features-overview (plugins).</aside>
+</section>
+<section id="agents-spectrum" lang="pt-BR">
+<p class="eyebrow">Seção 10 · Agentes</p>
+<h2>Você precisa de um agente? No começo, quase nunca.</h2>
+<div class="grid3">
+<div class="card rise" style="--i:0"><p class="tag">Chamada única</p><h3>Classificar, extrair, resumir</h3><p>Uma requisição, uma resposta. O mais barato e previsível.</p></div>
+<div class="card rise" style="--i:1"><p class="tag">Workflow</p><h3>Seu código conduz as etapas</h3><p>Pipeline fixo com o Claude em algumas etapas. Fácil de testar.</p></div>
+<div class="card rise" style="--i:2"><p class="tag">Agente</p><h3>O Claude escolhe as etapas</h3><p>Tarefas abertas, com ferramentas, ao longo de vários turnos.</p></div>
+</div>
+<div class="rise" style="--i:4;position:relative;width:1664px;height:128px;margin-top:40px;flex:none"><svg aria-label="Uma escala do previsível ao flexível" width="1664" height="128" viewBox="0 0 1664 128" style="position:absolute;left:0;top:0;width:1664px;height:128px"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6CDBE"/><stop offset="1" stop-color="#B04E26"/></linearGradient></defs><path d="M0 22 L1616 22 L1616 4 L1664 38 L1616 72 L1616 54 L0 54 Z" fill="url(#spg)"/><circle cx="267" cy="38" r="12" fill="#F7F4EE" stroke="#1F1E1C" stroke-width="3"/><circle cx="832" cy="38" r="12" fill="#F7F4EE" stroke="#1F1E1C" stroke-width="3"/><circle cx="1397" cy="38" r="12" fill="#F7F4EE" stroke="#1F1E1C" stroke-width="3"/></svg><p style="position:absolute;left:0px;top:88px;width:760px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#4A4740;text-align:left;white-space:nowrap">Previsível, mais barato, fácil de testar</p><p style="position:absolute;left:904px;top:88px;width:760px;margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#B04E26;text-align:right;white-space:nowrap">Flexível, custa mais, difícil de testar</p></div>
+<div class="spacer"></div>
+<p class="bar">Crie um agente quando a tarefa for difícil de especificar, valer o custo, estiver ao alcance do Claude e os erros puderem ser detectados.</p>
+<aside>Cinco minutos para agentes: seja breve no slide de Managed Agents.
+
+A ideia central, para gestores e devs: um agente é um meio, não um fim.
+
+- Chamada única: a maioria dos usos de negócio. Classificação, extração, resumos, perguntas e respostas.
+- Workflow: um pipeline que o seu código controla, com o Claude em certas etapas. Exemplo: um job noturno que resume as tasks do Airflow que falharam e posta no Slack.
+- Agente: o Claude decide quais ferramentas chamar e quando parar. Exemplo: “investigue por que a receita de ontem caiu e proponha uma correção”.
+
+Quatro checagens antes de criar um agente:
+1. Complexidade: é uma tarefa de várias etapas e difícil de especificar de antemão?
+2. Valor: o resultado justifica mais custo e latência?
+3. Viabilidade: o Claude consegue de fato fazer esse tipo de tarefa?
+4. Custo do erro: dá para pegar os erros (testes, revisão, rollback)?
+
+Se alguma resposta for não, fique em um nível mais simples.
+
+Fonte: orientação da Anthropic na Claude API sobre como escolher uma superfície.</aside>
+</section>
+<section id="managed-agents" class="alt" lang="pt-BR">
+<p class="eyebrow">Quatro formas de criar um agente</p>
+<h2>Quem roda o loop, e quem hospeda?</h2>
+<table class="tbl">
+<tr><th>Abordagem</th><th>Você escreve</th><th>Quem hospeda</th><th>Bom para</th></tr>
+<tr><td>Loop manual na API</td><td>O loop e as ferramentas</td><td>Você</td><td>Controle total, aprovações</td></tr>
+<tr><td>Tool Runner da API</td><td>As ferramentas</td><td>Você</td><td>Agentes simples no seu app</td></tr>
+<tr><td>Claude Agent SDK</td><td>Um prompt e opções</td><td>Você</td><td>Agentes de código e arquivos</td></tr>
+<tr><td>Managed Agents (beta)</td><td>Config do agente</td><td>Anthropic</td><td>Sessões longas, agendamentos, multiagente</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="small">Managed Agents: Agent, Environment, Session, Events. Sandbox por sessão, com skills, MCP, deploys agendados e avaliação de resultados.</p>
+<aside>Duas perguntas separam as quatro opções: quem escreve o loop do agente e quem hospeda o lugar onde as ferramentas rodam.
+
+- Loop manual na Messages API: você escreve o while sobre as chamadas de ferramenta. Melhor quando você precisa de etapas de aprovação humana ou logging personalizado.
+- Tool Runner (no SDK padrão): o SDK roda o loop sobre as suas ferramentas.
+- Claude Agent SDK: o harness do Claude Code como biblioteca, com ferramentas nativas de arquivo, shell e web, hooks e subagents. Você roda na sua infraestrutura.
+- Claude Managed Agents (beta, lançado em abril de 2026): você define um Agent (modelo, prompt, ferramentas, skills, MCP), um Environment (o sandbox) e inicia Sessions; você recebe os Events por streaming. A Anthropic hospeda o loop e um container por sessão, ou você pode usar um environment self-hosted. Suporta deploys agendados, outcomes (um avaliador que itera até a rubrica passar) e trabalho multiagente. A cobrança soma o tempo de execução da sessão aos tokens. Hoje não é elegível para zero data retention nem HIPAA.
+
+Fontes: platform.claude.com/docs/en/managed-agents/overview; claude.com/blog/claude-managed-agents; documentação da Claude API.</aside>
+</section>
+<section id="uc-dev" lang="pt-BR">
+<p class="eyebrow">Seção 11 · Casos de uso · Desenvolvimento</p>
+<h2>Para desenvolvedores</h2>
+<div class="grid2">
+<div class="card"><p class="tag">Onboarding em um codebase</p><p>“Explique como uma requisição vai da API até o banco de dados.” Mais rápido que um dia de leitura.</p></div>
+<div class="card"><p class="tag">Do ticket ao pull request</p><p>Plan mode, implementação com testes, /code-review, PR em rascunho. Vários tickets em paralelo com worktrees.</p></div>
+<div class="card"><p class="tag">Revisão automática de PR</p><p>O Code Review ou a GitHub Action comenta em cada PR, e as pessoas revisam o design, não erros de digitação.</p></div>
+<div class="card"><p class="tag">Migrações e refatorações</p><p>O /batch divide uma mudança grande em vários PRs pequenos, cada um testado separadamente.</p></div>
+</div>
+<aside>A seção 11 tem 8 minutos para quatro perfis, uns 2 minutos cada. Pule as demos opcionais, a não ser que esteja adiantado; se rodar uma, a de DevOps costuma funcionar bem.
+
+Casos de uso em desenvolvimento:
+- Onboarding no codebase: quem acabou de chegar pede ao Claude Code para rastrear fluxos e explicar módulos.
+- Do ticket ao PR: o fluxo da demo, rodando em paralelo com worktrees via claude -w.
+- Revisão automática: o Claude Code GitHub Actions ou o recurso Code Review revisa cada pull request automaticamente.
+- Migrações grandes: o /batch quebra um upgrade de framework ou uma renomeação de API em vários PRs pequenos.
+- Testes: “escreva testes para este módulo até cobrir todas as linhas alteradas”.
+
+Ponto a destacar: o papel das pessoas passa a ser escrever boas tarefas, revisar planos e revisar resultados.
+
+Fonte: code.claude.com/docs/en/platforms; code.claude.com/docs/en/best-practices.</aside>
+</section>
+<section id="uc-devops" class="alt" lang="pt-BR">
+<p class="eyebrow">Casos de uso · DevOps e plataforma de dados</p>
+<h2>Para DevOps e engenheiros de dados</h2>
+<div class="grid2">
+<div class="card"><p class="tag">Triagem de falhas</p><p>Ler o log da task do Airflow que falhou, achar o modelo dbt, propor a correção e um comando de backfill.</p></div>
+<div class="card"><p class="tag">Infraestrutura como código</p><p>Escrever Terraform e rodar o plan. O auto mode bloqueia destroy e applies em produção.</p></div>
+<div class="card"><p class="tag">CI que se corrige</p><p>Um passo headless com claude -p que explica o build quebrado e abre um PR de correção.</p></div>
+<div class="card"><p class="tag">Verificações agendadas</p><p>Uma tarefa agendada noturna que checa atualização dos dados e contagem de linhas, e posta no Slack.</p></div>
+</div>
+<aside>Casos de uso para times de DevOps, SRE e plataforma de dados.
+
+- Triagem de falhas no pipeline: conecte os logs (via MCP ou colando), deixe o Claude rastrear uma falha do Airflow até o modelo dbt e o sync do Airbyte upstream, e propor uma correção com o comando exato de backfill. Uma pessoa roda o backfill.
+- Infraestrutura como código: escrever Terraform ou manifests do Kubernetes, usando o terraform plan como verificação. O classificador do auto mode bloqueia terraform destroy e deploys em produção por padrão; adicione regras de bloqueio (deny) por cima.
+- CI: claude -p em um passo do pipeline com --permission-mode dontAsk e uma lista restrita em --allowedTools. Ler um build que falhou, explicar o erro e abrir um PR de correção para uma pessoa revisar.
+- Tarefas agendadas: tarefas agendadas na nuvem ou deploys agendados do Managed Agents para checagens noturnas de qualidade de dados: atualização, contagem de linhas comparada à semana anterior, mudanças de schema.
+- Runbooks como skills: cada runbook vira uma skill com uma verificação no final.
+
+Demo ao vivo opcional (3 minutos): cole no Claude Code o log real de uma task que falhou e peça a causa raiz e a correção.</aside>
+</section>
+<section id="uc-secops" lang="pt-BR">
+<p class="eyebrow">Casos de uso · SecOps</p>
+<h2>Para times de segurança</h2>
+<div class="grid2">
+<div class="card"><p class="tag">Revisão antes do merge</p><p>O /security-review verifica as mudanças da branch atual em busca de vulnerabilidades comuns.</p></div>
+<div class="card"><p class="tag">Claude Security</p><p>Varre repositórios, rastreia fluxos de dados, propõe patches e envia achados ao Slack ou Jira. Enterprise, beta.</p></div>
+<div class="card"><p class="tag">Proteções no próprio agente</p><p>Regras de bloqueio, hooks, sandbox, managed settings. Credenciais somente leitura para MCP.</p></div>
+<div class="card"><p class="tag">Apoio a investigações</p><p>Resumir alertas, decodificar scripts suspeitos, rascunhar regras de detecção para uma pessoa aprovar.</p></div>
+</div>
+<aside>Dois lados da segurança: usar o Claude no trabalho de segurança e proteger o próprio Claude.
+
+Usando o Claude:
+- O /security-review é um comando nativo do Claude Code que revisa as mudanças pendentes na branch.
+- O Claude Security entrou em beta público para Enterprise em 30 de abril de 2026: ele varre o código, rastreia como os dados fluem, propõe patches, roda varreduras agendadas, exporta em CSV ou Markdown e envia os achados ao Slack ou Jira por webhook. Fonte: claude.com/blog/claude-security-public-beta. O anúncio do Fable 5.2 diz que o Claude Security agora roda no Mythos 5.2 para Enterprise (VERIFICAR o modelo atual antes de apresentar).
+- Triagem: resumir alertas, explicar um script ofuscado, rascunhar regras de detecção. Uma pessoa aprova qualquer coisa que mude produção.
+
+Protegendo o Claude:
+- Regras de bloqueio (deny) e hooks PreToolUse impedem a leitura de segredos e a execução de comandos arriscados.
+- O /sandbox isola o acesso a arquivos e à rede.
+- Com managed settings, o time de segurança envia regras para a máquina de cada desenvolvedor.
+- Servidores MCP e plugins são código de terceiros: revise-os, limite as credenciais e lembre que a saída de ferramentas pode conter prompt injection.
+- O auto mode bloqueia ações sabidamente arriscadas, mas sozinho não é uma barreira de segurança.</aside>
+</section>
+<section id="uc-mgmt" class="alt" lang="pt-BR">
+<p class="eyebrow">Casos de uso · Gestão</p>
+<h2>Para gestores</h2>
+<div class="grid2">
+<div class="card"><p class="tag">Status sem correr atrás</p><p>Status semanal rascunhado a partir de Jira, GitHub e Slack via conectores. Você edita e envia.</p></div>
+<div class="card"><p class="tag">Decisões com evidências</p><p>Pesquise, compare opções e receba um documento de uma página ou um deck com fontes.</p></div>
+<div class="card"><p class="tag">Claude in Slack e Excel</p><p>Marque @Claude numa thread para um resumo; analise um orçamento no Excel.</p></div>
+<div class="card"><p class="tag">Medir adoção</p><p>Acompanhe uso, custo por time e cycle time, não linhas de código.</p></div>
+</div>
+<aside>Gestores raramente precisam do Claude Code, mas ganham muito com os apps e os conectores.
+
+- Relatórios de status: conecte Jira, GitHub e Slack e peça ao Claude para rascunhar o status semanal no seu formato. Transforme o formato em uma skill para que saia igual toda semana.
+- Decisões: peça ao Claude para pesquisar opções e produzir um one-pager ou um deck com fontes, como este. Confira as fontes que ele cita.
+- Reuniões: resumos e próximos passos a partir das transcrições.
+- Claude in Slack: nos planos Team e Enterprise, marque @Claude numa thread para resumi-la ou responder com base nas ferramentas conectadas.
+- Claude in Excel: analise orçamentos e previsões direto na planilha.
+- Adoção: meça resultados como cycle time, vazão de PRs e tempo de onboarding, além do custo por time. Linhas de código geradas é uma métrica enganosa.
+
+Demo opcional (2 minutos): peça ao Claude no app para rascunhar o status desta semana a partir de um projeto conectado do Jira.</aside>
+</section>
+<section id="cc-stop" lang="pt-BR">
+<p class="eyebrow">Seção 12 · Erros comuns · Claude Code</p>
+<h2>Hábitos de Claude Code para abandonar</h2>
+<table class="tbl tight">
+<tr><th>Hábito antigo</th><th>Por que acabou, e o que fazer no lugar</th></tr>
+<tr><td>IMPORTANTE ou MAIÚSCULAS em regras que o Claude esquece</td><td>Os modelos atuais seguem uma linha simples e exageram nas regras gritadas. Regra que não pode ceder vai num hook ou numa regra deny.</td></tr>
+<tr><td>“Pense bem”, “pense mais”, “seja minucioso”</td><td>É texto comum, não um controle. Aumente o nível de esforço, ou use ultrathink num turno.</td></tr>
+<tr><td>“Continue, repita até terminar, não tenha preguiça”</td><td>Os modelos terminam o que foi combinado; essas frases causam excesso. Dê uma checagem para passar, ou use /goal.</td></tr>
+<tr><td>Descrever arquitetura e estrutura de pastas no CLAUDE.md</td><td>O Claude lê o repositório sozinho. Anote só o que não está nele.</td></tr>
+<tr><td>Gerenciar a janela de contexto com muito cuidado</td><td>Janelas de 1M tokens e compactação automática. Ainda use /clear entre tarefas.</td></tr>
+<tr><td>Subagents para poupar contexto, ou por uma resposta melhor</td><td>Use para trabalho paralelo e tarefas laterais ruidosas. Para revisar, use uma sessão nova.</td></tr>
+</table>
+<aside>Seis minutos para erros comuns: este slide, os hábitos de prompt e de API, depois como limpar. Uma seção rápida e muitas vezes divertida. Muita gente carrega truques de prompt dos modelos de 2023 e 2024 que hoje atrapalham mais do que ajudam.
+
+- Maiúsculas e IMPORTANTE: modelos antigos às vezes precisavam da ênfase. Os atuais seguem uma linha escrita com clareza, e ênfase acumulada faz o Claude aplicar a regra além da conta. Se uma linha continua se perdendo, o CLAUDE.md está longo demais.
+- “Pense bem” e “seja minucioso” são texto comum de prompt que empurra o Claude dentro do nível de esforço. O esforço é o controle. A palavra-chave ultrathink ainda funciona: pede um raciocínio mais profundo num turno sem mudar a configuração.
+- “Continue”: os modelos atuais seguem numa tarefa combinada sem precisar de ordem, e essas frases têm mais chance de causar excesso do que de destravar algo. Se uma execução para antes, diga continue. Em execuções sem ninguém olhando, /goal ou um hook Stop garantem a condição de término.
+- Textões de arquitetura no CLAUDE.md são carregados a cada turno e repetem o que o Claude lê no código.
+- Contexto: a maioria dos modelos atuais tem janela de 1M tokens, e a compactação acontece sozinha. /clear entre tarefas ainda ajuda, porque um contexto focado dá respostas melhores e custa menos.
+- Subagents gastam tokens a mais. Passar a mesma tarefa para um subagent não melhora a resposta; um revisor novo, que não viu seu raciocínio, melhora.
+
+Pergunte à plateia: qual destes vocês ainda fazem? Costuma render risadas e uma boa discussão.
+
+Fonte: code.claude.com/docs/en/best-practices (“What you can stop doing”, verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="err-prompts" class="alt" lang="pt-BR">
+<p class="eyebrow">Erros comuns · Prompts e código de API</p>
+<h2>Hábitos de prompt e de API para abandonar</h2>
+<table class="tbl tight">
+<tr><th>Hábito antigo</th><th>Faça isto no lugar</th></tr>
+<tr><td>“Pense passo a passo”, rascunho ou tags de thinking</td><td>Adaptive thinking com o nível de esforço. As tags fazem o Claude escrever o raciocínio duas vezes.</td></tr>
+<tr><td>Prefill da resposta para forçar JSON ou pular a introdução</td><td>Structured outputs. Os modelos atuais rejeitam um último turno com prefill.</td></tr>
+<tr><td>Stop sequences, regex e loops de retry em volta do JSON</td><td>Structured outputs devolvem JSON que segue o seu schema.</td></tr>
+<tr><td>CRITICAL, MUST, “na dúvida, use esta ferramenta”</td><td>Diga quando a ferramenta ajuda. Palavras fortes fazem os modelos atuais dispararem demais.</td></tr>
+<tr><td>Ajustar temperature e top_p, ou definir budget_tokens</td><td>Os modelos atuais rejeitam valores próprios. Use o esforço.</td></tr>
+<tr><td>Forçar uma ferramenta com tool_choice any ou tool</td><td>tool_choice auto com strict: true, ou structured outputs.</td></tr>
+<tr><td>Um campo “raciocínio” no JSON de saída</td><td>Leia os blocos de thinking, ou peça uma explicação curta.</td></tr>
+</table>
+<aside>Uns 3 minutos, principalmente para quem desenvolve sobre a API. Gestores: a mensagem é que prompts escritos em 2024 hoje custam mais e funcionam pior.
+
+- Thinking: os modelos atuais pensam de forma adaptativa, e o esforço (low, medium, high, xhigh, max) é o controle principal. Pedir um rascunho ou tags de thinking faz o modelo escrever o raciocínio uma segunda vez como saída paga.
+- Prefill: a partir dos modelos Claude 4.6, um último turno do assistente com prefill não é mais suportado e devolve erro. Use structured outputs para formatos, e instruções simples para pular introduções.
+- JSON: structured outputs (output_config.format) restringem a resposta ao seu schema, então as stop sequences, a extração por regex e os loops de retry em erro de parse podem sair.
+- Gritos: os modelos atuais respondem muito mais ao system prompt. Linhas escritas para corrigir disparo de menos em modelos antigos (“CRITICAL: você MUST usar esta ferramenta”, “na dúvida, use”) agora causam disparo demais. Diga uma vez, com o motivo.
+- Sampling: Claude Fable 5.2 e Opus 5.5 rejeitam temperature, top_p, top_k e budget_tokens; Sonnet 5.5 e Haiku 5.5 rejeitam valores de sampling fora do padrão e budget_tokens.
+- Tool choice forçado: Fable 5.2, Opus 5.5 e Sonnet 5.5 devolvem erro para tool_choice any ou tool. Cite a ferramenta no prompt e use strict: true para manter a garantia do schema.
+- Campos de raciocínio: pedir aos modelos mais novos que copiem o raciocínio na saída pode provocar uma recusa. Leia os blocos de thinking, com display em summarized se quiser texto legível.
+
+Também vale abandonar: limites rígidos de palavras, “resuma seu progresso a cada N passos” e exemplos few-shot antigos que congelam o estilo de um modelo anterior.
+
+Fontes: platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices; platform.claude.com/docs/en/build-with-claude/adaptive-thinking e /structured-outputs (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="err-cleanup" lang="pt-BR">
+<p class="eyebrow">Erros comuns · Faça a limpeza</p>
+<h2>Ache os hábitos velhos, mantenha o que vale</h2>
+<div class="grid3">
+<div class="card rise" style="--i:0"><p class="tag">Auditar</p><h3>Deixe o Claude achar</h3><p>Rode /claude-api prompt-audit. Ele revisa CLAUDE.md, skills, comandos e prompts, e propõe um diff.</p></div>
+<div class="card rise" style="--i:1"><p class="tag">Testar</p><h3>Tire uma linha por vez</h3><p>Rode uma tarefa real depois de cada remoção. Algumas linhas antigas ainda se pagam.</p></div>
+<div class="card rise" style="--i:2"><p class="tag">Manter</p><h3>Isto ainda importa</h3><ul class="bullets"><li>Uma checagem para rodar</li><li>Plano antes de mudanças grandes</li><li>/clear entre tarefas</li><li>Uma sessão nova para revisar</li><li>Hooks para regras rígidas</li></ul></div>
+</div>
+<div class="spacer"></div>
+<div class="bar"><p>Para gestores: texto de prompt datado roda em todo pedido, então vale uma tarde para limpar.</p></div>
+<aside>Cerca de 1 minuto. Feche a seção com como agir.
+
+- Auditar: /claude-api é uma skill que vem com o Claude Code. O modo prompt-audit lê CLAUDE.md, arquivos de regras, skills, comandos, definições de subagents e prompts de API, procura texto escrito para modelos antigos e devolve um relatório (arquivo e linha, o padrão, por que está datado, o grau de certeza) e um diff proposto. Ele só muda arquivos se você pedir. Quando um app muda para um modelo mais novo, /claude-api migrate cobre as mudanças da API que quebram código.
+- Testar: cada remoção é uma hipótese. Rode uma tarefa real, ou suas evals se tiver. Se as respostas ficarem mais rasas depois da limpeza, aumente o esforço em vez de devolver o texto antigo.
+- Manter: algumas proibições guardam regras reais, como um limite de reembolso ou uma regra de dados. Mantenha essas, com o motivo ao lado. As práticas do card da direita não são hábitos velhos; são o que torna o Claude Code confiável hoje.
+
+Fontes: code.claude.com/docs/en/commands (/claude-api); code.claude.com/docs/en/best-practices (verificado em 17 de dezembro de 2026).</aside>
+</section>
+<section id="governance" lang="pt-BR">
+<p class="eyebrow">Seção 13 · Governança e custo</p>
+<h2>Proteções antes de escalar</h2>
+<div class="grid3">
+<div class="card"><p class="tag">Dados</p><ul class="bullets"><li>Use um plano Team ou Enterprise</li><li>Saiba quais dados podem ir ao Claude</li><li>Verifique a retenção de cada produto</li></ul></div>
+<div class="card"><p class="tag">Acesso</p><ul class="bullets"><li>Managed settings para o Claude Code</li><li>Só marketplaces de plugins aprovados</li><li>Credenciais MCP restritas e só leitura</li></ul></div>
+<div class="card"><p class="tag">Custo</p><ul class="bullets"><li>Modelo e esforço padrão por time</li><li>Prompt caching em apps com API</li><li>Orçamentos e limites em execuções autônomas</li></ul></div>
+</div>
+<div class="spacer"></div>
+<p class="bar">Uma pessoa revisa e responde por tudo que é publicado, vai para deploy ou chega ao cliente.</p>
+<aside>Governança, o plano de rollout e o Q&amp;A dividem os últimos 10 minutos: uns 4 aqui e no rollout, 6 para perguntas. Principalmente para gestores.
+
+Dados: use planos corporativos com controles de administração. Combinem quais classes de dados podem ser usadas com o Claude. Alguns recursos têm regras de retenção diferentes; por exemplo, Managed Agents e Fable 5.2 não estão disponíveis com retenção zero de dados. Consulte o jurídico antes de usar dados regulados.
+
+Acesso: managed settings enviam regras de permissão, hooks e marketplaces de plugins permitidos para todas as máquinas. As organizações podem desativar o auto mode ou o bypass mode, e desligar os workflows dinâmicos com disableWorkflows. Dê aos servidores MCP as credenciais mais restritas que funcionem.
+
+Custo: defina padrões sensatos (Opus 5.5 com esforço médio ou alto, modelos mais baratos para subagentes). Use prompt caching em apps com API. Em execuções headless, sempre defina --max-turns e --max-budget-usd. Acompanhe o gasto por time.
+
+Responsabilidade: o Claude rascunha, uma pessoa aprova. Mantenha revisão humana em merges, deploys e em tudo que chega ao cliente.
+
+Fontes: code.claude.com/docs/en/permission-modes; code.claude.com/docs/en/best-practices; documentação da Claude API.</aside>
+</section>
+<section id="rollout" class="alt" lang="pt-BR">
+<p class="eyebrow">Uma implantação em 30 dias</p>
+<h2>Comece pequeno, meça e depois amplie</h2>
+<div class="grid4">
+<div class="card rise" style="--i:0"><p class="tag">Semana 1</p><h3>Piloto</h3><p>5 a 10 voluntários, um repositório cada. Managed settings configurados.</p></div>
+<div class="card rise" style="--i:1"><p class="tag">Semana 2</p><h3>Setup compartilhado</h3><p>CLAUDE.md por repositório, as três primeiras skills do time, um servidor MCP.</p></div>
+<div class="card rise" style="--i:2"><p class="tag">Semana 3</p><h3>Automatize uma coisa</h3><p>Revisão de PR ou uma checagem noturna, com aprovação de uma pessoa.</p></div>
+<div class="card rise" style="--i:3"><p class="tag">Semana 4</p><h3>Avalie e empacote</h3><p>Compare métricas, empacote o que funcionou como plugin, planeje a expansão.</p></div>
+</div>
+<aside>Um plano prático para os gestores levarem.
+
+Semana 1: escolha voluntários curiosos, não só os mais seniores. Um repositório para cada. Instale o Claude Code com managed settings da organização. Combinem como é o sucesso (por exemplo, cycle time, tempo de revisão, tempo de onboarding).
+
+Semana 2: cada repositório do piloto ganha um CLAUDE.md curto. O time escreve suas três primeiras skills para tarefas repetitivas. Conecte um servidor MCP que elimine o maior volume de copia e cola (Jira, o data warehouse, logs).
+
+Semana 3: automatize uma coisa com aprovação humana: revisão automática de PR ou uma tarefa agendada noturna de qualidade de dados.
+
+Semana 4: compare as métricas com a linha de base, reúna histórias do que funcionou e do que não funcionou, empacote o setup que deu certo como plugin em um marketplace interno e planeje a próxima onda.
+
+Dica: faça uma sessão de 30 minutos no fim de cada semana para o time mostrar o que fez. Exemplos de colegas impulsionam a adoção mais do que treinamento.</aside>
+</section>
+<section id="qa" class="dark" lang="pt-BR">
+<p class="eyebrow">Encerramento</p>
+<h1>Perguntas</h1>
+<div class="grid3" style="margin-top:64px">
+<div class="card"><p class="tag">Lembre</p><p>Contexto, uma verificação para rodar e hooks para regras rígidas.</p></div>
+<div class="card"><p class="tag">Teste esta semana</p><p>Um CLAUDE.md, uma skill, um servidor MCP.</p></div>
+<div class="card"><p class="tag">Leia a seguir</p><p>code.claude.com/docs · platform.claude.com/docs · agentskills.io · modelcontextprotocol.io</p></div>
+</div>
+<aside>Uns seis minutos para perguntas, o resto do último bloco. Feche com as três mensagens principais:
+1. Dê ao Claude contexto e uma verificação para rodar; garanta regras rígidas com hooks.
+2. Esta semana: escreva um CLAUDE.md, uma skill e conecte um servidor MCP.
+3. Onde ler mais: a documentação do Claude Code, a documentação da plataforma, o site do Agent Skills e o site do MCP.
+
+Perguntas comuns para se preparar:
+- “Nosso código é usado para treinamento?” Responda com base nos termos do plano da sua organização; não chute.
+- “Qual modelo devo usar?” Opus 5.5, ajustando o esforço.
+- “Como faço ele parar de fazer X?” Uma regra de bloqueio (deny) ou um hook.
+- “Quanto custa?” Mostre a tabela de modelos e explique esforço e caching.</aside>
+</section>
+<section id="sources" lang="pt-BR">
+<p class="eyebrow">Fontes · verificadas em 16 e 17 de dezembro de 2026</p>
+<h2>De onde vêm os fatos</h2>
+<div class="grid2">
+<ul class="bullets small" style="font-size:24px">
+<li>code.claude.com/docs/en/best-practices</li>
+<li>code.claude.com/docs/en/features-overview</li>
+<li>code.claude.com/docs/en/permission-modes</li>
+<li>code.claude.com/docs/en/platforms</li>
+<li>code.claude.com/docs/en/claude-directory, /memory, /settings</li>
+<li>code.claude.com/docs/en/skills, /hooks-guide</li>
+<li>code.claude.com/docs/en/workflows, /routines, /github-actions</li>
+<li>platform.claude.com/docs/en/managed-agents/overview</li>
+<li>claude.com/blog/claude-managed-agents</li>
+</ul>
+<ul class="bullets small" style="font-size:24px">
+<li>anthropic.com/news/claude-fable-and-mythos-5-2</li>
+<li>anthropic.com/claude-opus-5-5</li>
+<li>claude.com/blog/claude-security-public-beta</li>
+<li>platform.claude.com/docs: boas práticas de prompt</li>
+<li>anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation</li>
+<li>claude.com/blog/claude-duet; support.claude.com: Get started with Claude Duet</li>
+<li>claude.com/changelog (Duet, Science, Design, novidades de dezembro)</li>
+<li>claude.com/docs/claude-science/migration-faq</li>
+<li>anthropic.com/news/claude-design-anthropic-labs</li>
+<li>venturebeat.com: a maior atualização do MCP (julho de 2026)</li>
+<li>Secundárias, verificar: powerdrill.ai (datas do Sonnet e Haiku 5.5), primeanalytics.fr (Cowork no chat)</li>
+</ul>
+</div>
+<aside>Deixe este slide no final para quem quiser conferir alguma afirmação.
+
+Os itens marcados com “verificar” nas notas vieram de fontes secundárias ou podem mudar:
+- Datas de lançamento do Sonnet 5.5 e do Haiku 5.5 (powerdrill.ai). Os preços estão confirmados na documentação da API da Anthropic.
+- A incorporação do Cowork ao chat principal (primeanalytics.fr, setembro de 2026).
+- Em qual modelo o Claude Security roda atualmente.
+
+Preços e recursos dos modelos mudam com frequência. Confira de novo o slide de modelos e esta lista na semana da apresentação.</aside>
+</section>
+<div id="notes"><h4>Notas do apresentador</h4><div id="notes-body"></div></div>
+<div id="hud"></div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('body > section'));
+  var notes = document.getElementById('notes'), notesBody = document.getElementById('notes-body');
+  var hud = document.getElementById('hud'), i = 0;
+  slides.forEach(function (s) {
+    var kids = Array.prototype.slice.call(s.children);
+    for (var k = 0; k < kids.length; k++) {
+      var cs = getComputedStyle(kids[k]);
+      if (kids[k].tagName === 'ASIDE') continue;
+      if (cs.position !== 'absolute') break;
+      if (!kids[k].style.zIndex) kids[k].style.zIndex = '-1';
+    }
+    s.querySelectorAll('*').forEach(function (el) {
+      var p = el.parentElement, ps = p && getComputedStyle(p);
+      if (ps && ps.display.indexOf('flex') > -1 && ps.flexDirection.indexOf('column') === 0 && parseFloat(getComputedStyle(el).flexGrow) > 0) el.style.minHeight = '0';
+    });
+  });
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('current', k === i); });
+    var a = slides[i].querySelector('aside');
+    notesBody.innerHTML = a ? a.innerHTML : '';
+    hud.textContent = (i + 1) + ' / ' + slides.length + '  ·  N: notas · F: tela cheia · ←/→: navegar';
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') { show(i + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') { show(i - 1); e.preventDefault(); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(slides.length - 1);
+    else if (k === 'n' || k === 'N') notes.classList.toggle('on');
+    else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (notes.contains(e.target) || e.target.closest('a')) return;
+    show(e.clientX < window.innerWidth / 3 ? i - 1 : i + 1);
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { show(parseInt(location.hash.slice(1), 10) - 1 || 0); });
+  fit();
+  show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+})();
+</script>
+</body>
+</html>
