@@ -42,5 +42,6 @@ Things to ask Claude:
 
 - The tool docstrings are the descriptions Claude reads to decide when to call each tool.
 - `readOnlyHint` tells the client the tools change nothing.
+- Errors are raised as `ToolError`, so Claude reads the reason ("Unknown table", SQLite's own message) and can fix its call. Any other exception reaches Claude only as "Error executing tool".
 - `run_query` refuses writes and multiple statements. A real server should also connect with a read-only user.
 - Data a tool returns goes into Claude's context, so treat it as untrusted input.

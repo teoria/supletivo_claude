@@ -4,6 +4,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from mcp.server.mcpserver.exceptions import ToolError
+
 import server
 
 
@@ -31,8 +33,16 @@ class ToolsTest(unittest.TestCase):
         self.assertEqual(server.list_tables(), ["customers", "orders"])
 
     def test_describe_unknown_table(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ToolError, "Unknown table: payments"):
             server.describe_table("payments")
+
+    def test_blocked_query_explains_why(self):
+        with self.assertRaises(ToolError):
+            server.run_query("delete from orders")
+
+    def test_sql_error_is_passed_on(self):
+        with self.assertRaisesRegex(ToolError, "no such column"):
+            server.run_query("select nope from orders")
 
     def test_revenue_query(self):
         result = server.run_query(

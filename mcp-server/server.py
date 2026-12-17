@@ -12,6 +12,7 @@ import re
 import sqlite3
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 
 MAX_ROWS = 200
@@ -92,7 +93,9 @@ def list_tables() -> list[str]:
 def describe_table(table: str) -> list[dict]:
     """Show the columns of a table: name, type and whether it can be null."""
     if table not in list_tables():
-        raise ValueError(f"Unknown table: {table}")
+        # ToolError sends this message to Claude. Any other exception reaches the
+        # client only as "Error executing tool describe_table", with no reason.
+        raise ToolError(f"Unknown table: {table}. Call list_tables to see the tables.")
     cols = DB.execute(f"pragma table_info({table})").fetchall()
     return [{"column": c[1], "type": c[2], "nullable": not c[3]} for c in cols]
 
@@ -102,8 +105,12 @@ def run_query(sql: str) -> dict:
     """Run a read-only SQL query (SQLite dialect) and return up to 200 rows."""
     error = check_query(sql)
     if error:
-        raise ValueError(error)
-    cur = DB.execute(sql)
+        raise ToolError(error)
+    try:
+        cur = DB.execute(sql)
+    except sqlite3.Error as exc:
+        # Pass SQLite's message on (for example "no such column"), so Claude can fix the query.
+        raise ToolError(f"SQLite error: {exc}") from exc
     columns = [d[0] for d in cur.description]
     rows = cur.fetchmany(MAX_ROWS + 1)
     return {
