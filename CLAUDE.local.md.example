@@ -1,0 +1,4 @@
+<!-- Copy to CLAUDE.local.md (gitignored). Only you see it, only in this repo. -->
+# My notes for this repo
+- My dbt profile is `teoria_dev`; use `--profile teoria_dev` when building.
+- I prefer short answers and diffs over full files.

@@ -1,0 +1,12 @@
+name: orders_analytics
+version: "1.0.0"
+profile: orders_analytics
+
+model-paths: ["models"]
+
+models:
+  orders_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

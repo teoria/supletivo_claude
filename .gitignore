@@ -1,0 +1,17 @@
+# Personal Claude Code files: never commit
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Secrets
+.env
+.env.*

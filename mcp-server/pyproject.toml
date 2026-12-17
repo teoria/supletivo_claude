@@ -1,0 +1,6 @@
+[project]
+name = "mini-warehouse-mcp"
+version = "0.1.0"
+description = "A small read-only MCP server over a sample orders database, for the Claude crash course."
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.3,<3"]

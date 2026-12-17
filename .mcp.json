@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mini-warehouse": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PROJECT_DIR:-.}/mcp-server", "server.py"]
+    }
+  }
+}
