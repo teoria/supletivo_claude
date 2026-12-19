@@ -1,11 +1,12 @@
 # Orders analytics (demo project)
 
-A small dbt project plus a sample MCP server, used in the Claude crash course.
+A small dbt project, a sample MCP server and an orders REST API in Node, used in the Claude crash course.
 Claude can read the code, so this file only holds what the code doesn't say.
 
 ## Commands
 - Build one model: `dbt build --select <model> --target dev`
 - MCP server tests: `cd mcp-server && uv run python -m unittest -v`
+- API tests: `make test`; run the API: `make up` (docker compose) or `make dev` (Node only)
 - Format SQL: `sqlfluff fix <file>`; format Python: `ruff format <file>`
 
 ## Conventions

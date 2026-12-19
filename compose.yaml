@@ -1,0 +1,26 @@
+# docker compose up: builds and starts the orders API on http://localhost:3000
+# docker compose watch: same, and syncs api/src into the container as you edit.
+name: supletivo-claude
+
+services:
+  api:
+    build: ./api
+    image: supletivo-claude/orders-api
+    ports:
+      - "${API_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./api/src
+          target: /app/src
+        - action: rebuild
+          path: ./api/package.json

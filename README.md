@@ -23,6 +23,20 @@ Then try:
 - `/backfill fct_orders 2026-12-01 2026-12-07`: a skill only you can start.
 - "Add a comment to .env": the guard hook blocks it.
 
+### The example REST API
+
+`api/` holds a small orders API in Node, with a `compose.yaml` and a `Makefile` in the root:
+
+```bash
+make          # list the targets
+make up       # docker compose: build and start the API on http://localhost:3000
+make smoke    # call it: health, list orders, create one
+make down     # stop it
+make test     # the API tests, with Node 22 (no Docker needed)
+```
+
+Endpoints and details: [api/README.md](api/README.md).
+
 The hook scripts need `jq`. The lint hook uses `ruff`, `sqlfluff` and `prettier` when they are installed and skips them otherwise.
 The dbt files are a small demo; you don't need dbt installed to explore the setup.
 
@@ -49,6 +63,10 @@ The dbt files are a small demo; you don't need dbt installed to explore the setu
 │     ├─ bash-guard.sh           PreToolUse Bash: deny drop table and --target prod (JSON answer)
 │     └─ lint.sh                 PostToolUse Edit|Write: format and lint the edited file
 ├─ mcp-server/                   mini-warehouse: a runnable MCP server in Python
+├─ api/                          orders REST API in Node (Express), with tests and a Dockerfile
+├─ compose.yaml                  docker compose: runs the API with a healthcheck
+├─ Makefile                      shortcuts: make up, make test, make smoke, make down
+├─ docs/*.html                   the course slides (EN and pt-BR), open in a browser
 └─ examples/
    ├─ user-level/                ~/.claude/CLAUDE.md and a Notification hook
    └─ before-after/              a CLAUDE.md with 2024 habits, and the cleaned-up version
@@ -110,6 +128,10 @@ os slides mostram.
 - "Escreva as release notes dos últimos commits": a skill `release-notes` dispara sozinha.
 - `/backfill fct_orders 2026-12-01 2026-12-07`: uma skill que só você pode iniciar.
 - "Adicione um comentário no .env": o hook `guard.sh` bloqueia.
+
+**API REST de exemplo:** a pasta `api/` tem uma API de pedidos em Node (Express), com `compose.yaml` e
+`Makefile` na raiz. `make up` sobe a API com docker compose em http://localhost:3000, `make smoke` chama os
+endpoints, `make down` derruba, e `make test` roda os testes só com Node 22. Rode `make` para ver todos os alvos.
 
 **Onde está cada coisa:** veja a árvore acima. Em resumo, `CLAUDE.md` orienta, `.claude/settings.json`
 impõe (permissões e hooks), `.claude/skills/` guarda procedimentos, `.mcp.json` conecta sistemas, e
