@@ -1167,6 +1167,28 @@ Fonte: code.claude.com/docs/en/platforms; code.claude.com/docs/en/best-practices
 
 Demo ao vivo opcional (3 minutos): cole no Claude Code o log real de uma task que falhou e peça a causa raiz e a correção.</aside>
 </section>
+<section id="uc-terraform" lang="pt-BR">
+<p class="eyebrow">Casos de uso · Hands-on</p>
+<h2>Revisão de Terraform: o Claude acha o risco</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1">
+<div class="code" style="font-size:22px">resource "aws_db_instance" "principal" {<br>&nbsp;&nbsp;publicly_accessible = true<br>&nbsp;&nbsp;password &nbsp;= "Senha123!"<br>&nbsp;&nbsp;storage_encrypted = false<br>}<br><br>resource "aws_security_group" "app" {<br>&nbsp;&nbsp;ingress { from_port = 22<br>&nbsp;&nbsp;&nbsp;&nbsp;cidr_blocks = ["0.0.0.0/0"] }<br>}</div>
+<p class="small">&gt; o que tem de errado aqui?<br><span class="mono">examples/terraform-review/</span></p>
+</div>
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">O que ele encontra, por gravidade</p><ul class="bullets"><li>🔴 Banco exposto na internet</li><li>🔴 Bucket S3 público com dados financeiros</li><li>🔴 Senha no código e no state</li><li>🟠 SSH aberto para o mundo</li><li>🟡 Banco sem criptografia e sem snapshot</li></ul></div>
+<div class="card"><p class="tag">Para quem</p><p>Júnior aprende o porquê. Sênior ganha velocidade em PR grande. Manager vê o risco evitado, já priorizado.</p></div>
+</div>
+</div>
+<aside>Hands-on de 3 minutos. Arquivos em examples/terraform-review/ no repositório.
+
+- Cole o main.tf no Claude e pergunte "o que tem de errado aqui?". O arquivo tem 5 falhas plantadas, sem comentários que as entreguem.
+- Mostre que a resposta vem ordenada por gravidade (fala com os managers) e com a correção de cada item (fala com o DevOps).
+- Peça "gere a versão corrigida" e rode terraform validate como verificação.
+- Se a demo falhar, review-output.md tem a resposta esperada.
+- No dia a dia: claude -p no CI em todo PR de infraestrutura, ou uma skill com o checklist do time. O Claude revisa; uma pessoa aprova e aplica.</aside>
+</section>
+
 <section id="uc-secops" lang="pt-BR">
 <p class="eyebrow">Casos de uso · SecOps</p>
 <h2>Para times de segurança</h2>

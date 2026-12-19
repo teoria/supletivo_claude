@@ -69,7 +69,8 @@ The dbt files are a small demo; you don't need dbt installed to explore the setu
 ├─ docs/*.html                   the course slides (EN and pt-BR), open in a browser
 └─ examples/
    ├─ user-level/                ~/.claude/CLAUDE.md and a Notification hook
-   └─ before-after/              a CLAUDE.md with 2024 habits, and the cleaned-up version
+   ├─ before-after/              a CLAUDE.md with 2024 habits, and the cleaned-up version
+   └─ terraform-review/          a Terraform file with planted flaws for a live review demo
 ```
 
 ## Which piece, and when
@@ -135,7 +136,7 @@ endpoints, `make down` derruba, e `make test` roda os testes só com Node 22. Ro
 
 **Onde está cada coisa:** veja a árvore acima. Em resumo, `CLAUDE.md` orienta, `.claude/settings.json`
 impõe (permissões e hooks), `.claude/skills/` guarda procedimentos, `.mcp.json` conecta sistemas, e
-`examples/` traz a configuração pessoal (`~/.claude/`) e um antes e depois de um CLAUDE.md com hábitos antigos.
+`examples/` traz a configuração pessoal (`~/.claude/`), um antes e depois de um CLAUDE.md com hábitos antigos e, em `terraform-review/`, um Terraform com falhas plantadas para a demo de revisão ao vivo.
 
 **Lembrete:** instruções orientam, hooks garantem. Se "nunca faça X" importa, use um hook ou uma regra de deny,
 não letras maiúsculas.

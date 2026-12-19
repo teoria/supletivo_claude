@@ -1169,6 +1169,28 @@ Source: code.claude.com/docs/en/platforms; code.claude.com/docs/en/best-practice
 
 Optional live demo (3 minutes): paste a real failing task log into Claude Code and ask for the root cause and fix.</aside>
 </section>
+<section id="uc-terraform">
+<p class="eyebrow">Use cases · Hands-on</p>
+<h2>Terraform review: Claude finds the risk</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1">
+<div class="code" style="font-size:22px">resource "aws_db_instance" "principal" {<br>&nbsp;&nbsp;publicly_accessible = true<br>&nbsp;&nbsp;password &nbsp;= "Senha123!"<br>&nbsp;&nbsp;storage_encrypted = false<br>}<br><br>resource "aws_security_group" "app" {<br>&nbsp;&nbsp;ingress { from_port = 22<br>&nbsp;&nbsp;&nbsp;&nbsp;cidr_blocks = ["0.0.0.0/0"] }<br>}</div>
+<p class="small">&gt; what's wrong here?<br><span class="mono">examples/terraform-review/</span></p>
+</div>
+<div class="col" style="flex:1">
+<div class="card"><p class="tag">What it finds, by severity</p><ul class="bullets"><li>🔴 Database exposed to the internet</li><li>🔴 Public S3 bucket with financial data</li><li>🔴 Password in code and in state</li><li>🟠 SSH open to the world</li><li>🟡 Database unencrypted, no final snapshot</li></ul></div>
+<div class="card"><p class="tag">Who it's for</p><p>Juniors learn the why. Seniors move faster on big PRs. Managers see the risk avoided, already ranked.</p></div>
+</div>
+</div>
+<aside>A 3-minute hands-on. Files in examples/terraform-review/ in the repository.
+
+- Paste main.tf into Claude and ask "what's wrong here?". The file has 5 planted flaws and no comments that give them away.
+- Point out that the answer is ranked by severity (for managers) and gives a fix for each item (for DevOps).
+- Ask "generate the fixed version" and run terraform validate as the check.
+- If the live demo fails, review-output.md has the expected answer.
+- Day to day: claude -p in CI on every infrastructure PR, or a skill with the team's checklist. Claude reviews; a person approves and applies.</aside>
+</section>
+
 <section id="uc-secops">
 <p class="eyebrow">Use cases · SecOps</p>
 <h2>For security teams</h2>
